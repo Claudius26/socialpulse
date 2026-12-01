@@ -40,6 +40,7 @@ const UsaNumbers = lazy(() => import("../../pages/UsaNumbers"));
 const Developer = lazy(() => import("../../pages/Developer"));
 const ApiDocs = lazy(() => import("../../pages/ApiDocs"));
 const ReportIssue = lazy(() => import("../../pages/ReportIssue"));
+const Notifications = lazy(() => import("../../pages/Notifications"));
 
 const PageFallback = () => <PageSkeleton />;
 
@@ -78,6 +79,7 @@ const router = createBrowserRouter([
       { path: "/number_history", element: authed(<NumberHistory />) },
       { path: "/report-issue", element: authed(<ReportIssue />) },
       { path: "/developer", element: authed(<Developer />) },
+      { path: "/notifications", element: authed(<Notifications />) },
     ],
   },
   { path: "/register", element: <Register /> },

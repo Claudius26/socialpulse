@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Menu, Moon, Sun } from "lucide-react";
 import AppSidebar from "./AppSidebar";
+import NotificationsProvider from "./NotificationsProvider";
+import NotificationBanner from "./NotificationBanner";
+import { useNotifications } from "./notificationsContext";
 import { TABS, titleFor } from "./appNav";
 import Logo from "../Logo";
 import { applyTheme, getInitialTheme } from "../../utils/theme";
@@ -29,6 +32,7 @@ function ThemeSwitch({ theme, onChange }) {
 }
 
 function BottomTabs({ onMore, moreOpen }) {
+  const unread = useNotifications().data?.unread || 0;
   return (
     <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
       <div className="grid grid-cols-5 h-16">
@@ -59,7 +63,10 @@ function BottomTabs({ onMore, moreOpen }) {
         })}
         <button type="button" onClick={onMore}
           className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition ${moreOpen ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>
-          <Menu size={21} />
+          <span className="relative">
+            <Menu size={21} />
+            {unread > 0 && <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900" />}
+          </span>
           More
         </button>
       </div>
@@ -84,6 +91,7 @@ export default function AppShell() {
   }, [drawerOpen]);
 
   return (
+    <NotificationsProvider>
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <AppSidebar />
       <AppSidebar drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
@@ -103,10 +111,12 @@ export default function AppShell() {
       </header>
 
       <main className="lg:pl-64 pt-14 pb-24 lg:pb-8 overflow-x-hidden">
+        <NotificationBanner />
         <Outlet />
       </main>
 
       <BottomTabs onMore={() => setDrawerOpen((v) => !v)} moreOpen={drawerOpen} />
     </div>
+    </NotificationsProvider>
   );
 }

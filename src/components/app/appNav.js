@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Wallet, Phone, Globe, TrendingUp, Wifi, RefreshCw, Code2,
   History, Receipt, BarChart3, Headphones, HelpCircle, LifeBuoy, UserCircle,
-  KeyRound, Layers, Clock, User,
+  KeyRound, Layers, Clock, User, Bell,
 } from "lucide-react";
 
 // The 5 major pages: always visible in the sidebar (desktop) and drawer.
@@ -52,6 +52,7 @@ export const GROUPS = [
     label: "Account",
     icon: User,
     items: [
+      { to: "/notifications", label: "Notifications", icon: Bell, badge: "notifications" },
       { to: "/profile", label: "Profile", icon: UserCircle },
       { to: "/change-password", label: "Change Password", icon: KeyRound },
     ],

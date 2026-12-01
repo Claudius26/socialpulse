@@ -6,11 +6,14 @@ import Logo from "../Logo";
 import { logoutUser, selectCurrentUser } from "../../features/auth/authSlice";
 import { COMPANY } from "../../legal/company";
 import { PRIMARY, GROUPS } from "./appNav";
+import { useNotifications } from "./notificationsContext";
 
 const isIn = (pathname, to) => pathname === to || pathname.startsWith(to + "/");
 
-function Item({ to, label, icon, highlight, onNavigate, nested }) {
+function Item({ to, label, icon, highlight, badge, onNavigate, nested }) {
   const Icon = icon;
+  const unread = useNotifications().data?.unread || 0;
+  const count = badge === "notifications" ? unread : 0;
   return (
     <NavLink
       to={to}
@@ -29,6 +32,11 @@ function Item({ to, label, icon, highlight, onNavigate, nested }) {
         <>
           <Icon size={nested ? 16 : 18} className="shrink-0" />
           <span className="truncate flex-1">{label}</span>
+          {count > 0 && (
+            <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[10px] font-bold ${isActive ? "bg-white text-brand-700" : "bg-rose-500 text-white"}`}>
+              {count > 99 ? "99+" : count}
+            </span>
+          )}
           {highlight && !isActive && (
             <span className="rounded-full bg-gradient-to-r from-brand-600 to-violet-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
               Hot
@@ -50,6 +58,8 @@ function Group({ group, pathname, onNavigate }) {
   }, [containsActive]);
 
   const Icon = group.icon;
+  const unread = useNotifications().data?.unread || 0;
+  const showDot = !open && unread > 0 && group.items.some((i) => i.badge === "notifications");
   return (
     <div>
       <button
@@ -62,6 +72,7 @@ function Group({ group, pathname, onNavigate }) {
       >
         <Icon size={18} className="shrink-0" />
         <span className="flex-1 text-left">{group.label}</span>
+        {showDot && <span className="w-2 h-2 rounded-full bg-rose-500" aria-label="New notifications" />}
         <ChevronDown size={16} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       <div className={`grid transition-all duration-200 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
