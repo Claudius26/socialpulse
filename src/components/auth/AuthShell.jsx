@@ -118,7 +118,7 @@ export function SocialAuth() {
       <div className="grid grid-cols-2 gap-3">
         <button type="button" onClick={() => soon("Facebook")}
           className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-          <Facebook size={18} className="text-[#1877F2]" /> Facebook
+          <Facebook size={18} /> Facebook
         </button>
         <button type="button" onClick={() => soon("Apple")}
           className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">

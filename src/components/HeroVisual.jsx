@@ -14,11 +14,11 @@ import heroWoman from "../images/hero-woman.jpg";
 // All positioned on the RIGHT side (over the navy / her), clear of the
 // left-hand SMS / VPN / Virtual-Numbers cards.
 const APP_ICONS = [
-  { pos: "top-[5%] right-[22%]", bg: "#E1306C", Icon: Instagram },
-  { pos: "top-[6%] right-[4%]", bg: "#229ED9", Icon: Send },
-  { pos: "top-[34%] right-[2%]", bg: "#111", label: "𝕏" },
-  { pos: "top-[60%] right-[6%]", bg: "#25D366", Icon: MessageCircle },
-  { pos: "top-[82%] right-[22%]", bg: "#111", Icon: Music2 },
+  { pos: "top-[5%] right-[22%]", bg: "#9a6a31", Icon: Instagram },
+  { pos: "top-[6%] right-[4%]", bg: "#9a6a31", Icon: Send },
+  { pos: "top-[34%] right-[2%]", bg: "#9a6a31", label: "𝕏" },
+  { pos: "top-[60%] right-[6%]", bg: "#9a6a31", Icon: MessageCircle },
+  { pos: "top-[82%] right-[22%]", bg: "#9a6a31", Icon: Music2 },
 ];
 
 function Glass({ className, children }) {

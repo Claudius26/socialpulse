@@ -19,11 +19,11 @@ const externalUrl = (u) => {
 
 // Social profiles come from env so you can add links after creating the accounts.
 const SOCIALS = [
-  { name: "Instagram", url: externalUrl(import.meta.env.VITE_SOCIAL_INSTAGRAM), Icon: Instagram, color: "#E1306C" },
-  { name: "Facebook", url: externalUrl(import.meta.env.VITE_SOCIAL_FACEBOOK), Icon: Facebook, color: "#1877F2" },
-  { name: "TikTok", url: externalUrl(import.meta.env.VITE_SOCIAL_TIKTOK), Icon: TikTok, color: "#111111" },
-  { name: "Snapchat", url: externalUrl(import.meta.env.VITE_SOCIAL_SNAPCHAT), Icon: Snapchat, color: "#FFFC00" },
-  { name: "YouTube", url: externalUrl(import.meta.env.VITE_SOCIAL_YOUTUBE), Icon: Youtube, color: "#FF0000" },
+  { name: "Instagram", url: externalUrl(import.meta.env.VITE_SOCIAL_INSTAGRAM), Icon: Instagram },
+  { name: "Facebook", url: externalUrl(import.meta.env.VITE_SOCIAL_FACEBOOK), Icon: Facebook },
+  { name: "TikTok", url: externalUrl(import.meta.env.VITE_SOCIAL_TIKTOK), Icon: TikTok },
+  { name: "Snapchat", url: externalUrl(import.meta.env.VITE_SOCIAL_SNAPCHAT), Icon: Snapchat },
+  { name: "YouTube", url: externalUrl(import.meta.env.VITE_SOCIAL_YOUTUBE), Icon: Youtube },
 ];
 
 function Footer() {

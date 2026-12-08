@@ -101,30 +101,56 @@
   --color-fuchsia-900: #3f2c1a;
   --color-fuchsia-950: #2e2012;
 
-  /* Info blue: a muted steel blue instead of neon sky/cyan. */
-  --color-sky-50: #f2f5f7;
-  --color-sky-100: #e1e8ed;
-  --color-sky-200: #c5d3dc;
-  --color-sky-300: #9fb5c3;
-  --color-sky-400: #7593a6;
-  --color-sky-500: #58778b;
-  --color-sky-600: #476274;
-  --color-sky-700: #3b505f;
-  --color-sky-800: #33434f;
-  --color-sky-900: #2d3943;
-  --color-sky-950: #1b242b;
+  /* No blue or teal anywhere: sky / cyan / blue / teal all render as neutral ash.
+     Informational UI is therefore plain grey, keeping the palette to ash + brown
+     (+ green / amber / red only where they carry meaning). */
+  --color-sky-50: #f6f5f2;
+  --color-sky-100: #eeece8;
+  --color-sky-200: #e0ddd7;
+  --color-sky-300: #c9c5bd;
+  --color-sky-400: #a19c93;
+  --color-sky-500: #7b766d;
+  --color-sky-600: #5d5951;
+  --color-sky-700: #46433d;
+  --color-sky-800: #2f2d29;
+  --color-sky-900: #21201d;
+  --color-sky-950: #161513;
 
-  --color-cyan-50: #f2f5f7;
-  --color-cyan-100: #e1e8ed;
-  --color-cyan-200: #c5d3dc;
-  --color-cyan-300: #9fb5c3;
-  --color-cyan-400: #7593a6;
-  --color-cyan-500: #58778b;
-  --color-cyan-600: #476274;
-  --color-cyan-700: #3b505f;
-  --color-cyan-800: #33434f;
-  --color-cyan-900: #2d3943;
-  --color-cyan-950: #1b242b;
+  --color-cyan-50: #f6f5f2;
+  --color-cyan-100: #eeece8;
+  --color-cyan-200: #e0ddd7;
+  --color-cyan-300: #c9c5bd;
+  --color-cyan-400: #a19c93;
+  --color-cyan-500: #7b766d;
+  --color-cyan-600: #5d5951;
+  --color-cyan-700: #46433d;
+  --color-cyan-800: #2f2d29;
+  --color-cyan-900: #21201d;
+  --color-cyan-950: #161513;
+
+  --color-blue-50: #f6f5f2;
+  --color-blue-100: #eeece8;
+  --color-blue-200: #e0ddd7;
+  --color-blue-300: #c9c5bd;
+  --color-blue-400: #a19c93;
+  --color-blue-500: #7b766d;
+  --color-blue-600: #5d5951;
+  --color-blue-700: #46433d;
+  --color-blue-800: #2f2d29;
+  --color-blue-900: #21201d;
+  --color-blue-950: #161513;
+
+  --color-teal-50: #f6f5f2;
+  --color-teal-100: #eeece8;
+  --color-teal-200: #e0ddd7;
+  --color-teal-300: #c9c5bd;
+  --color-teal-400: #a19c93;
+  --color-teal-500: #7b766d;
+  --color-teal-600: #5d5951;
+  --color-teal-700: #46433d;
+  --color-teal-800: #2f2d29;
+  --color-teal-900: #21201d;
+  --color-teal-950: #161513;
 }
 
 @layer base {
