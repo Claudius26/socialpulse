@@ -51,7 +51,7 @@ export default function BoostHistory() {
   if (error)
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
-        <p className="text-center text-rose-500 pt-16 text-sm sm:text-base">
+        <p className="text-center text-rose-600 dark:text-rose-400 pt-16 text-sm sm:text-base">
           Error: {error}
         </p>
       </div>
@@ -61,8 +61,8 @@ export default function BoostHistory() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
         <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-950/40 mb-4">
-            <History className="w-7 h-7 text-brand-600" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950 mb-4">
+            <History className="w-7 h-7 text-brand-700 dark:text-brand-300" />
           </div>
           <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-2">
             Nothing to see here.
@@ -143,7 +143,7 @@ export default function BoostHistory() {
                 {/^https?:\/\//i.test(boost.target || "") ? (
                   <a
                     href={boost.target}
-                    className="text-brand-600 hover:underline break-all"
+                    className="text-brand-700 dark:text-brand-400 hover:underline break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

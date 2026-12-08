@@ -65,11 +65,11 @@ function Deposits() {
         className="card w-full max-w-md p-6 sm:p-8"
       >
         <div className="flex flex-col items-center text-center space-y-3">
-          <span className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950">
-            <Wallet className="text-brand-600 dark:text-brand-400 w-7 h-7" />
+          <span className="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-brand-50 dark:bg-brand-950">
+            <Wallet className="text-brand-700 dark:text-brand-300 w-7 h-7" />
           </span>
 
-          <h2 className="text-2xl font-bold heading-gradient">Deposit Funds</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Deposit Funds</h2>
 
           <p className="text-slate-600 dark:text-slate-300 text-sm">
             Add money to your wallet securely
@@ -98,17 +98,17 @@ function Deposits() {
                     key={m.id}
                     type="button"
                     onClick={() => setMethod(m.id)}
-                    className={`flex flex-col items-center gap-1 rounded-2xl border p-4 transition ${
+                    className={`flex flex-col items-center gap-1 rounded-lg border p-4 transition ${
                       active
                         ? "border-brand-500 bg-brand-50 dark:bg-brand-950/50 ring-2 ring-brand-500/30"
                         : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
                     }`}
                   >
-                    <m.icon size={22} className={active ? "text-brand-600 dark:text-brand-400" : "text-slate-500"} />
+                    <m.icon size={22} className={active ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"} />
                     <span className={`text-sm font-medium ${active ? "text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"}`}>
                       {m.label}
                     </span>
-                    <span className="text-[11px] text-slate-400">{m.hint}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">{m.hint}</span>
                   </button>
                 );
               })}

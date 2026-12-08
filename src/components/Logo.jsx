@@ -1,12 +1,13 @@
 /**
- * SocialPulse Global brand mark — the gradient "S" (globe + chat bubble) icon
- * paired with the "SocialPulse Global" wordmark ("Pulse" in the brand cyan).
+ * SocialPulse Global brand mark — the "S" (globe + chat bubble) icon
+ * paired with the "SocialPulse Global" wordmark ("Pulse" in the solid brand colour).
  * The icon is a transparent PNG so it sits cleanly on light or dark surfaces.
  */
 import logoMark from "../images/logo-mark.png";
 
 export default function Logo({ size = 38, withText = true, className = "", light = false }) {
   const solid = light ? "text-white" : "text-slate-900 dark:text-white";
+  const accent = light ? "text-brand-300" : "text-brand-600 dark:text-brand-400";
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <img
@@ -17,9 +18,9 @@ export default function Logo({ size = 38, withText = true, className = "", light
         draggable="false"
       />
       {withText && (
-        <span className="font-extrabold text-lg tracking-tight leading-none whitespace-nowrap">
+        <span className="font-bold text-lg tracking-tight leading-none whitespace-nowrap">
           <span className={solid}>Social</span>
-          <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-400 bg-clip-text text-transparent">Pulse</span>
+          <span className={accent}>Pulse</span>
           <span className={solid}> Global</span>
         </span>
       )}

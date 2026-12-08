@@ -36,7 +36,7 @@ function Code({ children, id }) {
       >
         {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
       </button>
-      <pre className="overflow-x-auto rounded-xl bg-slate-900 text-slate-100 p-4 text-xs leading-relaxed border border-slate-800">
+      <pre className="overflow-x-auto rounded-lg bg-slate-900 text-slate-100 p-4 text-xs leading-relaxed border border-slate-800">
         <code>{children}</code>
       </pre>
     </div>
@@ -46,10 +46,10 @@ function Code({ children, id }) {
 function Method({ verb }) {
   const tint =
     verb === "GET"
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
       : verb === "POST"
-      ? "bg-brand-100 text-brand-700"
-      : "bg-slate-100 text-slate-700";
+      ? "bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300"
+      : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
   return <span className={`text-xs font-bold px-2 py-0.5 rounded ${tint}`}>{verb}</span>;
 }
 
@@ -73,12 +73,12 @@ export default function ApiDocs() {
       <header className="sticky top-0 z-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="grid place-items-center w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-violet-600 text-white text-sm font-bold">
+            <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-sm font-bold">
               SP
             </span>
             <span className="font-bold text-slate-900 dark:text-white">SocialPulse API Docs</span>
           </div>
-          <Link to="/developer" className="text-sm text-brand-600 dark:text-brand-400 inline-flex items-center gap-1">
+          <Link to="/developer" className="text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
             <ArrowLeft size={15} /> Back to API settings
           </Link>
         </div>

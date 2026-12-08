@@ -47,12 +47,12 @@ function Boost() {
   const backendBase = import.meta.env.VITE_BACKEND_BASE || "http://localhost:8000";
 
   const platforms = [
-    { name: "Instagram", icon: <Instagram className="w-6 h-6 text-pink-600" /> },
-    { name: "TikTok", icon: <Music2 className="w-6 h-6 text-slate-700 dark:text-slate-300" /> },
-    { name: "YouTube", icon: <Youtube className="w-6 h-6 text-rose-600" /> },
-    { name: "Twitter", icon: <Twitter className="w-6 h-6 text-cyan-500" /> },
-    { name: "Facebook", icon: <Facebook className="w-6 h-6 text-brand-600" /> },
-    { name: "Telegram", icon: <Send className="w-6 h-6 text-cyan-500" /> },
+    { name: "Instagram", icon: <Instagram className="w-6 h-6 shrink-0" /> },
+    { name: "TikTok", icon: <Music2 className="w-6 h-6 shrink-0" /> },
+    { name: "YouTube", icon: <Youtube className="w-6 h-6 shrink-0" /> },
+    { name: "Twitter", icon: <Twitter className="w-6 h-6 shrink-0" /> },
+    { name: "Facebook", icon: <Facebook className="w-6 h-6 shrink-0" /> },
+    { name: "Telegram", icon: <Send className="w-6 h-6 shrink-0" /> },
   ];
 
   const subcategoriesMap = {
@@ -191,10 +191,10 @@ function Boost() {
                 setSelectedId("");
                 setMessage("");
               }}
-              className={`border rounded-xl p-3 sm:p-5 flex items-center justify-center sm:justify-start gap-2 sm:gap-3 shadow-sm hover:shadow-md transition w-full ${
+              className={`border rounded-xl p-3 sm:p-5 flex items-center justify-center sm:justify-start gap-2 sm:gap-3 transition-colors w-full ${
                 platform === p.name
-                  ? "bg-gradient-to-r from-brand-600 to-violet-600 text-white border-transparent"
-                  : "bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-200 dark:border-slate-800"
+                  ? "bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-brand-200 border-brand-600 dark:border-brand-500"
+                  : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
               }`}
             >
               {p.icon}
@@ -267,7 +267,7 @@ function Boost() {
         )}
 
         {selectedCategory && (
-          <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 mb-8">
+          <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 mb-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="label">
@@ -326,14 +326,14 @@ function Boost() {
 
               <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0">
                 <p className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-brand-600" />
+                  <Tag className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                   <strong className="text-slate-900 dark:text-white">Estimated Price:</strong>{" "}
-                  <span className="text-brand-600 font-semibold">{fmt(estimatedPrice, priceCurrency)}</span>
+                  <span className="text-brand-700 dark:text-brand-400 font-semibold">{fmt(estimatedPrice, priceCurrency)}</span>
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                  <Wallet className="w-4 h-4 text-emerald-600" />
+                  <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <strong className="text-slate-900 dark:text-white">Wallet Balance:</strong>{" "}
-                  <span className="text-emerald-600 font-semibold">{fmt(wallet, walletCurrency)}</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{fmt(wallet, walletCurrency)}</span>
                 </p>
               </div>
 
@@ -341,7 +341,7 @@ function Boost() {
                 <button
                   type="button"
                   onClick={() => navigate("/deposits")}
-                  className="btn btn-lg w-full mt-4 bg-amber-500 text-white hover:bg-amber-600"
+                  className="btn btn-lg btn-primary w-full mt-4"
                 >
                   Fund Wallet
                 </button>

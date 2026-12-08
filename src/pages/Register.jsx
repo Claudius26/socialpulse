@@ -50,7 +50,7 @@ function CountrySelect({ value, onChange }) {
         <div className="absolute z-50 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden">
           <div className="p-2 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2 input px-3 py-2">
-              <Search className="w-4 h-4 text-brand-500 shrink-0" />
+              <Search className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 autoFocus
                 value={query}
@@ -76,7 +76,7 @@ function CountrySelect({ value, onChange }) {
                   <span className="text-base leading-none">{c.flag}</span>
                   <span className="text-slate-800 dark:text-slate-200">{c.name}</span>
                   <span className="ml-auto text-xs text-slate-400">{c.currency}</span>
-                  {c.name === value && <Check size={15} className="text-brand-600 dark:text-brand-400" />}
+                  {c.name === value && <Check size={15} className="text-brand-700 dark:text-brand-400" />}
                 </button>
               ))
             )}
@@ -228,7 +228,7 @@ function Register() {
         {(authError || successMessage || localError) && (
           <div
             role="alert"
-            className={`mt-4 p-3 rounded-xl text-sm border ${
+            className={`mt-4 p-3 rounded-lg text-sm border ${
               authError || localError
                 ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300"
                 : "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300"
@@ -268,7 +268,7 @@ function Register() {
               placeholder={formData.country ? "Phone number (optional)" : "Select your country first"}
               inputProps={{ name: "phone" }}
             />
-            <p className="mt-1.5 text-xs text-slate-400">
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
               {formData.country
                 ? `Optional — must be a ${selectedCountry?.name} (+${selectedCountry?.dial}) number.`
                 : "Optional — choose your country first."}
@@ -304,7 +304,7 @@ function Register() {
           <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)}
               className="mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 focus:ring-brand-500/30" />
-            <span>I am 18 or older and I agree to the <Link to="/terms" className="text-brand-600 dark:text-brand-400 hover:underline">Terms of Service</Link>, <Link to="/privacy" className="text-brand-600 dark:text-brand-400 hover:underline">Privacy Policy</Link> and <Link to="/refund-policy" className="text-brand-600 dark:text-brand-400 hover:underline">Refund Policy</Link></span>
+            <span>I am 18 or older and I agree to the <Link to="/terms" className="text-brand-700 dark:text-brand-400 hover:underline">Terms of Service</Link>, <Link to="/privacy" className="text-brand-700 dark:text-brand-400 hover:underline">Privacy Policy</Link> and <Link to="/refund-policy" className="text-brand-700 dark:text-brand-400 hover:underline">Refund Policy</Link></span>
           </label>
 
           <button type="submit" disabled={loading} className="btn btn-lg btn-primary w-full">
@@ -315,14 +315,14 @@ function Register() {
         <SocialAuth />
         <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
           By continuing with Google you confirm you are 18 or older and agree to our{" "}
-          <Link to="/terms" className="text-brand-600 dark:text-brand-400 hover:underline">Terms</Link> and{" "}
-          <Link to="/privacy" className="text-brand-600 dark:text-brand-400 hover:underline">Privacy Policy</Link>.
+          <Link to="/terms" className="text-brand-700 dark:text-brand-400 hover:underline">Terms</Link> and{" "}
+          <Link to="/privacy" className="text-brand-700 dark:text-brand-400 hover:underline">Privacy Policy</Link>.
         </p>
         <ExploreCard />
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+          <Link to="/login" className="font-semibold text-brand-700 dark:text-brand-400 hover:underline">
             Log in
           </Link>
         </p>

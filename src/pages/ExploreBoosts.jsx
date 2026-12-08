@@ -7,32 +7,32 @@ function ExploreBoosts() {
   const platforms = [
     {
       name: "Instagram",
-      icon: <Instagram className="text-pink-500 w-10 h-10" />,
+      icon: <Instagram className="w-5 h-5" />,
       boosts: ["Likes", "Followers", "Comments", "Views", "Story Views"],
     },
     {
       name: "TikTok",
-      icon: <Music2 className="text-rose-500 w-10 h-10" />,
+      icon: <Music2 className="w-5 h-5" />,
       boosts: ["Likes", "Followers", "Views", "Shares", "Comments"],
     },
     {
       name: "YouTube",
-      icon: <Youtube className="text-red-600 w-10 h-10" />,
+      icon: <Youtube className="w-5 h-5" />,
       boosts: ["Subscribers", "Likes", "Comments", "Views", "Watch Time"],
     },
     {
       name: "Twitter (X)",
-      icon: <Twitter className="text-cyan-500 w-10 h-10" />,
+      icon: <Twitter className="w-5 h-5" />,
       boosts: ["Followers", "Likes", "Retweets", "Views"],
     },
     {
       name: "Facebook",
-      icon: <Facebook className="text-brand-600 w-10 h-10" />,
+      icon: <Facebook className="w-5 h-5" />,
       boosts: ["Page Likes", "Followers", "Post Likes", "Comments", "Views"],
     },
     {
       name: "LinkedIn",
-      icon: <Linkedin className="text-brand-700 w-10 h-10" />,
+      icon: <Linkedin className="w-5 h-5" />,
       boosts: ["Connections", "Followers", "Post Likes", "Engagements"],
     },
   ];
@@ -45,7 +45,7 @@ function ExploreBoosts() {
           <Rocket className="w-4 h-4" />
           Explore Boosts
         </p>
-        <h1 className="text-3xl md:text-5xl font-extrabold heading-gradient mb-4">
+        <h1 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 mb-4">
           Explore Our Social Media Boosting Services
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed">
@@ -57,16 +57,16 @@ function ExploreBoosts() {
         {platforms.map((platform, index) => (
           <div
             key={index}
-            className="card card-hover p-6 transform hover:-translate-y-1"
+            className="card card-hover p-6"
           >
             <div className="flex items-center gap-3 mb-4">
-              {platform.icon}
+              <span className="grid place-items-center w-10 h-10 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">{platform.icon}</span>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">{platform.name}</h2>
             </div>
             <ul className="space-y-2 text-slate-600 dark:text-slate-300 mb-5">
               {platform.boosts.map((boost, i) => (
                 <li key={i} className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-brand-600" />
+                  <Check className="w-4 h-4 shrink-0 text-brand-600 dark:text-brand-400" />
                   {boost}
                 </li>
               ))}

@@ -107,7 +107,7 @@ export default function DeleteAccountRequest({ token }) {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
           onClick={() => !busy && setOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 p-5"
+          <div className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-5"
             onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Delete your account?</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
@@ -128,7 +128,7 @@ export default function DeleteAccountRequest({ token }) {
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
               className="input mt-1 w-full" placeholder="Leave blank if you only sign in with Google" />
 
-            {error && <p className="mt-2 text-sm text-rose-600">{error}</p>}
+            {error && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
 
             <div className="mt-5 flex gap-3 justify-end">
               <button type="button" onClick={() => setOpen(false)} disabled={busy} className="btn btn-md btn-ghost">

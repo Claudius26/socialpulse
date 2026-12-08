@@ -152,7 +152,7 @@ export default function Esim() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-1">
-          <span className="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white shadow-lg">
+          <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
             <Wifi size={22} />
           </span>
           <div>
@@ -165,11 +165,11 @@ export default function Esim() {
 
         {/* Country picker */}
         <div className="mt-6 max-w-sm">
-          <label className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
+          <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-1">
             <Globe size={14} /> Destination
           </label>
           <select value={country} onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100">
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25">
             {COUNTRIES.map(([iso, name]) => (
               <option key={iso} value={iso}>{flag(iso)}  {name}</option>
             ))}
@@ -183,17 +183,17 @@ export default function Esim() {
           ) : error ? (
             <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-sm">{error}</div>
           ) : plans.length === 0 ? (
-            <p className="text-slate-400 text-sm py-10 text-center">No plans available for this destination yet.</p>
+            <p className="text-slate-500 dark:text-slate-400 text-sm py-10 text-center">No plans available for this destination yet.</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {plans.map((p) => (
-                <div key={p.package_code} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col">
+                <div key={p.package_code} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col">
                   <div className="flex items-center justify-between">
                     <span className="text-3xl leading-none">{flag(country)}</span>
-                    <span className="text-[11px] text-slate-400">{(p.location || "").split(",").slice(0, 3).join(" · ")}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">{(p.location || "").split(",").slice(0, 3).join(" · ")}</span>
                   </div>
-                  <p className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <Wifi size={18} className="text-teal-500" /> {dataLabel(p.data_mb)}
+                  <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <Wifi size={18} className="text-brand-600 dark:text-brand-400" /> {dataLabel(p.data_mb)}
                   </p>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     <Clock size={14} /> {p.duration_days} {p.duration_unit || "day"}{p.duration_days === 1 ? "" : "s"}
@@ -201,7 +201,7 @@ export default function Esim() {
                   <div className="mt-auto pt-4">
                     <p className="text-xl font-bold text-slate-900 dark:text-white">{money(p.price, currency)}</p>
                     <button onClick={() => buy(p)} disabled={!!buying}
-                      className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 text-sm disabled:opacity-50">
+                      className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 text-sm disabled:opacity-50">
                       {buying === p.package_code ? <Loader2 size={16} className="animate-spin" /> : <QrCode size={16} />}
                       {buying === p.package_code ? "Purchasing…" : "Buy eSIM"}
                     </button>
@@ -215,7 +215,7 @@ export default function Esim() {
         {/* My eSIMs */}
         <h2 className="mt-10 mb-3 text-lg font-bold text-slate-900 dark:text-white">My eSIMs</h2>
         {mine.length === 0 ? (
-          <div className="text-center py-10 text-slate-400 text-sm">
+          <div className="text-center py-10 text-slate-500 dark:text-slate-400 text-sm">
             <Inbox size={26} className="mx-auto mb-2 opacity-60" /> No eSIMs yet.
           </div>
         ) : (
@@ -225,7 +225,7 @@ export default function Esim() {
           // from breaking mid-word.
           <div className="grid sm:grid-cols-2 gap-3">
             {mine.map((e) => (
-              <div key={e.id} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div key={e.id} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-slate-900 dark:text-white truncate">{e.bundle_name || dataLabel(e.data_amount_mb)}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -237,7 +237,7 @@ export default function Esim() {
                   <div className="flex items-center gap-2 w-full sm:w-auto sm:shrink-0">
                     <button
                       onClick={() => setQr(e)}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-teal-600 hover:bg-teal-500 text-white px-2.5 py-1.5 text-xs font-semibold"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-600 hover:bg-brand-700 text-white px-2.5 py-1.5 text-xs font-semibold"
                     >
                       <QrCode size={13} className="shrink-0" /> Install
                     </button>
@@ -249,7 +249,7 @@ export default function Esim() {
                     </button>
                   </div>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs text-amber-500 sm:shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 sm:shrink-0">
                     <Loader2 size={12} className="animate-spin" /> preparing
                   </span>
                 )}
@@ -262,30 +262,30 @@ export default function Esim() {
       {/* Top-up ("reload") — buy more data onto an eSIM the user already has. */}
       {topup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => !topupBuying && setTopup(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-bold text-slate-900 dark:text-white">Add data</h3>
-              <button onClick={() => !topupBuying && setTopup(null)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button>
+              <button onClick={() => !topupBuying && setTopup(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={18} /></button>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
               Reload <span className="font-medium">{topup.esim.bundle_name}</span> — the data is added to the
               same eSIM, so there's nothing new to install.
             </p>
 
-            {topupError && <p className="mb-3 text-sm text-rose-600">{topupError}</p>}
+            {topupError && <p className="mb-3 text-sm text-rose-600 dark:text-rose-400">{topupError}</p>}
 
             {topupLoading ? (
-              <p className="py-6 text-center text-sm text-slate-400">
+              <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 <Loader2 size={16} className="inline animate-spin mr-1" /> Loading plans…
               </p>
             ) : topup.packages.length === 0 ? (
-              <p className="py-6 text-center text-sm text-slate-400">
+              <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 No reload plans available for this eSIM.
               </p>
             ) : (
               <div className="space-y-2 max-h-72 overflow-y-auto">
                 {topup.packages.map((p) => (
-                  <div key={p.package_code} className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 p-3">
+                  <div key={p.package_code} className="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 p-3">
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-sm text-slate-900 dark:text-white truncate">{p.name}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -295,7 +295,7 @@ export default function Esim() {
                     <button
                       disabled={!!topupBuying}
                       onClick={() => doTopup(p.package_code)}
-                      className="shrink-0 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white px-3 py-1.5 text-sm font-semibold"
+                      className="shrink-0 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white px-3 py-1.5 text-sm font-semibold"
                     >
                       {topupBuying === p.package_code
                         ? "Buying…"
@@ -312,10 +312,10 @@ export default function Esim() {
       {/* QR / install modal */}
       {qr && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setQr(null)}>
-          <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-bold text-slate-900 dark:text-white">Install your eSIM</h3>
-              <button onClick={() => setQr(null)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button>
+              <button onClick={() => setQr(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={18} /></button>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{qr.bundle_name}</p>
 
@@ -324,22 +324,22 @@ export default function Esim() {
             )}
 
             <ol className="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-teal-500 shrink-0 mt-0.5" /> Phone Settings → Cellular / Mobile Data → Add eSIM.</li>
-              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-teal-500 shrink-0 mt-0.5" /> Choose "Scan QR code" and scan the code above.</li>
-              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-teal-500 shrink-0 mt-0.5" /> Or install manually with the activation code below.</li>
+              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" /> Phone Settings → Cellular / Mobile Data → Add eSIM.</li>
+              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" /> Choose "Scan QR code" and scan the code above.</li>
+              <li className="flex gap-1.5"><CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" /> Or install manually with the activation code below.</li>
             </ol>
 
             {qr.activation_code && (
               <div className="mt-3">
-                <p className="text-[11px] font-semibold text-slate-500">Activation code (manual install)</p>
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Activation code (manual install)</p>
                 <div className="mt-1 flex items-center gap-2 rounded-lg bg-slate-50 dark:bg-slate-800 p-2">
                   <code className="text-[11px] break-all text-slate-700 dark:text-slate-200 flex-1">{qr.activation_code}</code>
-                  <button onClick={() => copy(qr.activation_code)} className="text-slate-400 hover:text-slate-600 shrink-0"><Copy size={14} /></button>
+                  <button onClick={() => copy(qr.activation_code)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shrink-0"><Copy size={14} /></button>
                 </div>
               </div>
             )}
 
-            <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+            <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
               <ShieldCheck size={13} /> Keep your main SIM — the eSIM is data-only.
             </p>
           </div>

@@ -63,7 +63,7 @@ function DepositSuccess() {
   if (loading)
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4">
-        <p className="text-slate-500 dark:text-slate-400 text-lg animate-pulse">
+        <p className="text-slate-500 dark:text-slate-400 text-lg">
           Loading deposit info...
         </p>
       </div>
@@ -98,13 +98,13 @@ function DepositSuccess() {
         <p className="text-slate-600 dark:text-slate-300 mb-5">
           {pending ? (
             <>Your deposit of{" "}
-              <span className="font-semibold text-brand-600 dark:text-brand-400">
+              <span className="font-semibold text-brand-700 dark:text-brand-400">
                 {cur} {money(deposit.amount)}
               </span>{" "}
               is being confirmed. Your balance updates automatically here.</>
           ) : (
             <>You’ve successfully credited your wallet with{" "}
-              <span className="font-semibold text-brand-600 dark:text-brand-400">
+              <span className="font-semibold text-brand-700 dark:text-brand-400">
                 {cur} {money(deposit.amount)}
               </span>.</>
           )}

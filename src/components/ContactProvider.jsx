@@ -58,15 +58,15 @@ export default function ContactProvider({ children }) {
       {children}
 
       {!user && open && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-brand-600 to-violet-600 text-white">
-            <p className="font-semibold text-sm">Contact us</p>
-            <button onClick={() => setOpen(false)} aria-label="Close" type="button"><X size={18} /></button>
+        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+            <p className="font-semibold text-sm text-slate-900 dark:text-slate-50">Contact us</p>
+            <button onClick={() => setOpen(false)} aria-label="Close" type="button" className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"><X size={18} /></button>
           </div>
           {status === "sent" ? (
             <div className="p-6 text-center">
               <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
-                Message sent — we'll get back to you shortly. ✅
+                Message sent — we'll get back to you shortly.
               </p>
               <button onClick={() => { setStatus(""); setOpen(false); }} className="btn btn-sm btn-outline mt-4" type="button">Close</button>
             </div>
@@ -78,7 +78,7 @@ export default function ContactProvider({ children }) {
                 onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" />
               <textarea rows={3} placeholder="How can we help?" value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
-              {status && status !== "sent" && <p className="text-xs text-rose-600">{status}</p>}
+              {status && status !== "sent" && <p className="text-xs text-rose-600 dark:text-rose-400">{status}</p>}
               <button type="submit" disabled={loading} className="btn btn-md btn-primary w-full">
                 {loading ? "Sending…" : (<>Send message <Send size={16} /></>)}
               </button>
@@ -91,7 +91,7 @@ export default function ContactProvider({ children }) {
         onClick={openContact}
         type="button"
         aria-label={user ? "Open support chat" : "Contact us"}
-        className={`fixed ${user ? "bottom-24 lg:bottom-5" : "bottom-5"} right-4 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full text-white shadow-xl hover:shadow-2xl hover:opacity-95 transition px-4 py-3 bg-gradient-to-r from-brand-600 to-violet-600 ${user && onSupportPage ? "hidden" : ""}`}
+        className={`fixed ${user ? "bottom-24 lg:bottom-5" : "bottom-5"} right-4 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full text-white shadow-lg hover:bg-brand-700 transition-colors px-4 py-3 bg-brand-600 ${user && onSupportPage ? "hidden" : ""}`}
       >
         <MessageCircle size={20} />
         <span className="hidden sm:inline text-sm font-semibold">

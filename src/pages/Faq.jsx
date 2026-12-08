@@ -89,7 +89,7 @@ export default function Faq() {
           {faqs.map((item, index) => (
             <div key={index} className="card card-hover p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
                   <HelpCircle className="h-5 w-5" />
                 </span>
                 <div>

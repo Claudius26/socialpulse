@@ -127,7 +127,7 @@ function Support() {
       >
         {/* Header */}
         <div className="flex items-center gap-3 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-slate-200 dark:border-slate-800">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-lg shadow-brand-600/20">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
             <MessageCircle className="h-5 w-5" />
           </span>
           <div>
@@ -159,7 +159,7 @@ function Support() {
           className="flex-1 min-h-0 overflow-y-auto overscroll-contain mb-3 sm:mb-4 space-y-2 sm:space-y-3 p-2 sm:p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950"
         >
           {loading ? (
-            <div className="flex items-center justify-center mt-10 text-slate-400 dark:text-slate-500 text-sm animate-pulse">
+            <div className="flex items-center justify-center mt-10 text-slate-500 dark:text-slate-400 text-sm">
               Loading conversation…
             </div>
           ) : rows.length === 0 ? (
@@ -185,7 +185,7 @@ function Support() {
                       <div className="flex items-center gap-1.5 mb-1 ml-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                         {isAi ? (
                           <>
-                            <Bot className="h-3.5 w-3.5 text-brand-500" />
+                            <Bot className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
                             <span>Assistant</span>
                           </>
                         ) : (
@@ -221,9 +221,9 @@ function Support() {
                       </div>
                     ) : (
                       <div
-                        className={`group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-sm sm:text-base break-words shadow-sm ${
+                        className={`group px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-sm sm:text-base break-words shadow-sm ${
                           mine
-                            ? "bg-gradient-to-r from-brand-600 to-violet-600 text-white"
+                            ? "bg-brand-600 text-white"
                             : isAi
                             ? "bg-white dark:bg-slate-800 border border-brand-100 dark:border-brand-900 text-slate-800 dark:text-slate-200"
                             : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200"
@@ -232,7 +232,7 @@ function Support() {
                         <p>{msg.message ?? msg.body}</p>
                         <div
                           className={`mt-1 flex items-center gap-1.5 text-[10px] ${
-                            mine ? "text-white/70" : "text-slate-400 dark:text-slate-500"
+                            mine ? "text-brand-100" : "text-slate-400 dark:text-slate-500"
                           }`}
                         >
                           <span>{fmtTime(msg.created_at)}</span>

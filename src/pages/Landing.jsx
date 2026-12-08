@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
-  Sparkles, ArrowRight, CheckCircle2, Phone, TrendingUp,
+  ArrowRight, CheckCircle2, Phone, TrendingUp,
   Wifi, Zap, Tv, Server, ShieldCheck, Wallet, Star, UserPlus,
   MousePointerClick, Rocket, Headphones, Trophy, Plus, Minus, Clock, Globe,
   RefreshCw, QrCode,
@@ -71,14 +71,14 @@ function Landing() {
   };
 
   const services = [
-    { icon: Phone, title: "Virtual Numbers", desc: "Instant OTP numbers from the USA & 100+ countries for any verification.", tint: "from-sky-500 to-indigo-500", to: "/register" },
-    { icon: Wifi, title: "eSIM Data Plans", desc: "Stay connected in 190+ countries — buy an eSIM, scan the QR, you're online. No physical SIM.", tint: "from-teal-500 to-emerald-500", to: "/register" },
-    { icon: RefreshCw, title: "Rental Numbers", desc: "Keep a number for days or weeks and receive SMS from many apps — renew any time.", tint: "from-indigo-500 to-blue-500", to: "/register" },
-    { icon: TrendingUp, title: "Social Media Boost", desc: "Real followers, likes, views & comments on every major platform.", tint: "from-violet-500 to-fuchsia-500", to: "/register" },
-    { icon: Zap, title: "Electricity Bills", desc: "Pay any DISCO and get your token in seconds — prepaid or postpaid.", tint: "from-amber-500 to-orange-500", to: "/register" },
-    { icon: Tv, title: "Cable TV", desc: "Renew DStv, GOtv & Startimes subscriptions without the queue.", tint: "from-rose-500 to-red-500", to: "/register" },
-    { icon: Trophy, title: "Betting Top-up", desc: "Fund Bet9ja, 1xBet, SportyBet and more in one tap.", tint: "from-green-500 to-emerald-600", to: "/register" },
-    { icon: Server, title: "Proxies & VPN", desc: "Fast residential & datacenter proxies for privacy and scale.", tint: "from-cyan-500 to-blue-500", to: "/register" },
+    { icon: Phone, title: "Virtual Numbers", desc: "Instant OTP numbers from the USA & 100+ countries for any verification.", to: "/register" },
+    { icon: Wifi, title: "eSIM Data Plans", desc: "Stay connected in 190+ countries — buy an eSIM, scan the QR, you're online. No physical SIM.", to: "/register" },
+    { icon: RefreshCw, title: "Rental Numbers", desc: "Keep a number for days or weeks and receive SMS from many apps — renew any time.", to: "/register" },
+    { icon: TrendingUp, title: "Social Media Boost", desc: "Real followers, likes, views & comments on every major platform.", to: "/register" },
+    { icon: Zap, title: "Electricity Bills", desc: "Pay any DISCO and get your token in seconds — prepaid or postpaid.", to: "/register" },
+    { icon: Tv, title: "Cable TV", desc: "Renew DStv, GOtv & Startimes subscriptions without the queue.", to: "/register" },
+    { icon: Trophy, title: "Betting Top-up", desc: "Fund Bet9ja, 1xBet, SportyBet and more in one tap.", to: "/register" },
+    { icon: Server, title: "Proxies & VPN", desc: "Fast residential & datacenter proxies for privacy and scale.", to: "/register" },
   ];
 
   const stats = [
@@ -123,19 +123,13 @@ function Landing() {
     <div className="bg-slate-50 dark:bg-slate-950">
       {/* ============================ HERO ============================ */}
       <section id="home" className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-400/30 blur-3xl" />
-          <div className="absolute top-10 right-0 h-80 w-80 rounded-full bg-violet-400/25 blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
-        </div>
-
         <div className="container-app grid lg:grid-cols-2 items-center gap-12 py-14 md:py-20">
           <motion.div initial="hidden" animate="show" variants={fadeUp} className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-900 bg-brand-50 dark:bg-brand-950 px-4 py-1.5 text-sm font-medium text-brand-700 dark:text-brand-300">
-              <Sparkles size={15} /> Numbers · eSIM · every digital service
+              Numbers · eSIM · every digital service
             </span>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] text-slate-900 dark:text-white">
+            <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.08] text-slate-900 dark:text-white">
               Buy{" "}
               <span className="heading-gradient inline-block min-w-[6ch]">{ROTATING[word]}</span>
               <br className="hidden sm:block" /> in seconds.
@@ -159,9 +153,9 @@ function Landing() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-500" /> Instant delivery</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-500" /> Secure payments</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-500" /> 190+ countries</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400" /> Instant delivery</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400" /> Secure payments</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400" /> 190+ countries</span>
             </div>
           </motion.div>
 
@@ -171,10 +165,10 @@ function Landing() {
 
         {/* Trust bar */}
         <div className="container-app pb-12">
-          <p className="text-center text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-5">
+          <p className="text-center text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-5">
             Trusted payments · secured end-to-end
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-400 dark:text-slate-500 font-semibold tracking-tight">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-500 dark:text-slate-400 font-semibold tracking-tight">
             <span>Paystack</span><span>Visa</span><span>Mastercard</span>
             <span>Bank Transfer</span>
           </div>
@@ -189,10 +183,10 @@ function Landing() {
               const Icon = s.icon;
               return (
                 <div key={i} className="text-center">
-                  <span className="inline-grid place-items-center w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-3">
+                  <span className="inline-grid place-items-center w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mb-3">
                     <Icon size={22} />
                   </span>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{s.value}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{s.value}</p>
                   <p className="text-sm text-slate-500 dark:text-slate-400">{s.label}</p>
                 </div>
               );
@@ -225,12 +219,12 @@ function Landing() {
                   transition={{ delay: (i % 3) * 0.05 }}
                 >
                   <Link to={s.to} className="card card-hover p-6 block h-full group">
-                    <span className={`grid place-items-center w-12 h-12 rounded-2xl bg-gradient-to-br ${s.tint} text-white shadow-lg`}>
+                    <span className={`grid place-items-center w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300`}>
                       <Icon size={22} />
                     </span>
                     <h3 className="mt-5 text-lg font-semibold flex items-center gap-1.5">
                       {s.title}
-                      <ArrowRight size={15} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition text-brand-500" />
+                      <ArrowRight size={15} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition text-brand-700 dark:text-brand-400" />
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.desc}</p>
                   </Link>
@@ -245,7 +239,7 @@ function Landing() {
       <section id="esim" className="section bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
         <div className="container-app grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="eyebrow inline-flex items-center gap-1.5"><Sparkles size={14} /> New · eSIM</p>
+            <p className="eyebrow">New · eSIM</p>
             <h2 className="mt-3 text-3xl md:text-4xl font-bold">Land in a new country already online</h2>
             <p className="mt-4 text-slate-600 dark:text-slate-400">
               Choose a destination and a data plan, pay from your wallet, and get a QR code in
@@ -262,7 +256,7 @@ function Landing() {
                 const Icon = f.icon;
                 return (
                   <li key={i} className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-200">
-                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 shrink-0">
+                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 shrink-0">
                       <Icon size={16} />
                     </span>
                     {f.t}
@@ -277,24 +271,22 @@ function Landing() {
 
           {/* Faux eSIM card mockup */}
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 -z-10 bg-gradient-to-br from-teal-400/20 to-emerald-300/10 blur-3xl rounded-full" />
-            <div className="relative mx-auto w-full max-w-sm aspect-[1.62] rounded-[1.75rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 shadow-2xl text-white overflow-hidden ring-1 ring-white/10">
-              <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-teal-400/20 blur-2xl" />
+            <div className="relative mx-auto w-full max-w-sm aspect-[1.62] rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 p-6 shadow-lg text-white overflow-hidden">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-[11px] uppercase tracking-widest text-white/50">SocialPulse eSIM</p>
-                  <p className="mt-2 text-3xl font-extrabold">5&nbsp;GB</p>
+                  <p className="mt-2 text-3xl font-bold">5&nbsp;GB</p>
                   <p className="text-sm text-white/70">30 days · 190+ countries</p>
                 </div>
                 {/* SIM chip */}
-                <div className="w-14 h-11 rounded-lg bg-gradient-to-br from-amber-200 to-yellow-500 relative overflow-hidden shrink-0">
+                <div className="w-14 h-11 rounded-lg bg-brand-300 relative overflow-hidden shrink-0">
                   <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-px p-1 opacity-60">
                     {Array.from({ length: 9 }).map((_, i) => (
-                      <div key={i} className="bg-yellow-700/40 rounded-[1px]" />
+                      <div key={i} className="bg-brand-700/30 rounded-[1px]" />
                     ))}
                   </div>
-                  <div className="absolute inset-x-2 top-1/2 h-px bg-yellow-800/50" />
-                  <div className="absolute inset-y-2 left-1/2 w-px bg-yellow-800/50" />
+                  <div className="absolute inset-x-2 top-1/2 h-px bg-brand-800/40" />
+                  <div className="absolute inset-y-2 left-1/2 w-px bg-brand-800/40" />
                 </div>
               </div>
 
@@ -328,8 +320,8 @@ function Landing() {
               const Icon = s.icon;
               return (
                 <div key={i} className="relative card p-6 text-center">
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 grid place-items-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-bold shadow">{i + 1}</span>
-                  <span className="mt-3 inline-grid place-items-center w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 grid place-items-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-semibold ring-4 ring-slate-50 dark:ring-slate-950">{i + 1}</span>
+                  <span className="mt-3 inline-grid place-items-center w-14 h-14 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
                     <Icon size={24} />
                   </span>
                   <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
@@ -360,7 +352,7 @@ function Landing() {
               const Icon = r.icon;
               return (
                 <div key={i} className="card p-5">
-                  <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                  <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
                     <Icon size={20} />
                   </span>
                   <h3 className="mt-4 font-semibold">{r.title}</h3>
@@ -387,7 +379,7 @@ function Landing() {
                 </div>
                 <p className="mt-4 text-slate-700 dark:text-slate-300">“{t.quote}”</p>
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-violet-500 text-white font-bold">{t.name.charAt(0)}</span>
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-semibold">{t.name.charAt(0)}</span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">{t.name}</p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
@@ -417,7 +409,7 @@ function Landing() {
                     className="w-full flex items-center justify-between gap-4 p-5 text-left"
                   >
                     <span className="font-semibold text-slate-900 dark:text-white">{f.q}</span>
-                    <span className="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                    <span className="shrink-0 grid place-items-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {open ? <Minus size={16} /> : <Plus size={16} />}
                     </span>
                   </button>
@@ -468,17 +460,16 @@ function Landing() {
       {/* ============================ CTA BANNER ============================ */}
       <section className="pb-20 pt-16">
         <div className="container-app">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-violet-600 px-6 py-14 sm:px-12 text-center shadow-xl">
-            <div className="pointer-events-none absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.4),transparent_60%)]" />
-            <h2 className="relative text-3xl md:text-4xl font-extrabold text-white">Your all-in-one wallet is waiting</h2>
-            <p className="relative mt-3 text-white/85 max-w-xl mx-auto">
+          <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-14 sm:px-12 text-center shadow-sm">
+            <h2 className="relative text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-50">Your all-in-one wallet is waiting</h2>
+            <p className="relative mt-3 text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
               Join 17,000+ users buying numbers, eSIMs, bills, boosts and more — the smart way.
             </p>
             <div className="relative mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/register" className="btn btn-lg bg-white text-brand-700 hover:bg-slate-100 shadow-lg">
+              <Link to="/register" className="btn btn-lg btn-primary">
                 Get Started Free <ArrowRight size={18} />
               </Link>
-              <Link to="/login" className="btn btn-lg border border-white/40 text-white hover:bg-white/10">
+              <Link to="/login" className="btn btn-lg btn-outline">
                 I already have an account
               </Link>
             </div>

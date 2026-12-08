@@ -20,7 +20,7 @@ function Item({ to, label, icon, highlight, badge, onNavigate, nested }) {
       onClick={onNavigate}
       className={({ isActive }) =>
         [
-          "group flex items-center gap-3 rounded-xl transition",
+          "group flex items-center gap-3 rounded-lg transition",
           nested ? "px-3 py-2 text-[13px]" : "px-3 py-2.5 text-sm font-medium",
           isActive
             ? "bg-brand-600 text-white shadow-sm"
@@ -38,7 +38,7 @@ function Item({ to, label, icon, highlight, badge, onNavigate, nested }) {
             </span>
           )}
           {highlight && !isActive && (
-            <span className="rounded-full bg-gradient-to-r from-brand-600 to-violet-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+            <span className="rounded-md bg-brand-50 dark:bg-brand-950 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 dark:text-brand-300">
               Hot
             </span>
           )}
@@ -66,7 +66,7 @@ function Group({ group, pathname, onNavigate }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-slate-100 dark:hover:bg-slate-800 ${
+        className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-slate-100 dark:hover:bg-slate-800 ${
           containsActive ? "text-brand-700 dark:text-brand-300" : "text-slate-600 dark:text-slate-300"
         }`}
       >
@@ -115,14 +115,14 @@ export default function AppSidebar({ drawer = false, open = false, onClose }) {
         </Link>
         {drawer && (
           <button type="button" onClick={onClose} aria-label="Close menu"
-            className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
             <X size={20} />
           </button>
         )}
       </div>
 
       <div className="flex-1 overflow-y-auto overscroll-contain no-scrollbar px-3 py-4">
-        <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Main</p>
+        <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Main</p>
         <nav className="space-y-0.5">
           {PRIMARY.map((i) => (
             <Item key={i.to} {...i} onNavigate={onNavigate} />
@@ -145,14 +145,14 @@ export default function AppSidebar({ drawer = false, open = false, onClose }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{user?.full_name || user?.username}</p>
-            <p className="text-[11px] text-slate-500 truncate">{user?.email}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user?.email}</p>
           </div>
         </div>
         <button type="button" onClick={logout}
-          className="mb-3 w-full flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-sm font-bold tracking-wide py-2.5 shadow-sm transition">
+          className="mb-3 w-full flex items-center justify-center gap-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold tracking-wide py-2.5 shadow-sm transition-colors">
           <LogOut size={18} /> LOG OUT
         </button>
-        <p className="px-2 text-[10px] leading-relaxed text-slate-400">
+        <p className="px-2 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
           <Link to="/terms" onClick={onNavigate} className="hover:underline">Terms</Link>{" · "}
           <Link to="/privacy" onClick={onNavigate} className="hover:underline">Privacy</Link>{" · "}
           <Link to="/refund-policy" onClick={onNavigate} className="hover:underline">Refunds</Link>{" · "}

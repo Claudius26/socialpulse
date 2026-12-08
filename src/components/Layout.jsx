@@ -37,7 +37,7 @@ function Layout() {
         <AppShell />
       ) : (
         // Public site: marketing navbar + footer.
-        <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-950 relative overflow-x-hidden">
+        <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden">
           <NavBar />
           <main className="flex-grow pt-16 overflow-x-hidden">
             <Outlet />

@@ -38,7 +38,7 @@ export default function StarRating({ value = 0, onChange, size = 28, readOnly = 
             onFocus={() => setHover(n)}
             onBlur={() => setHover(0)}
             onClick={() => onChange?.(n)}
-            className="rounded transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+            className="rounded focus:outline-none focus:ring-2 focus:ring-brand-500/40"
           >
             <Star
               size={size}

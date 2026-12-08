@@ -129,7 +129,7 @@ export default function Privacy() {
       footer={
         <p>
           This policy forms part of our{" "}
-          <Link to="/terms" className="text-brand-600 dark:text-brand-400 hover:underline">Terms of Service</Link>.
+          <Link to="/terms" className="text-brand-700 dark:text-brand-400 hover:underline">Terms of Service</Link>.
         </p>
       }
     />

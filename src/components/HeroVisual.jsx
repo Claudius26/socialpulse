@@ -6,7 +6,7 @@ import {
 import heroWoman from "../images/hero-woman.jpg";
 
 /**
- * Landing hero — a real portrait with live product UI (glass cards + app icons)
+ * Landing hero — a real portrait with live product UI (small cards + app icons)
  * floating over the empty side of the photo. Everything except the photo is live
  * DOM, so it's crisp, theme-aware and reads as a product, not a flyer.
  */
@@ -14,7 +14,7 @@ import heroWoman from "../images/hero-woman.jpg";
 // All positioned on the RIGHT side (over the navy / her), clear of the
 // left-hand SMS / VPN / Virtual-Numbers cards.
 const APP_ICONS = [
-  { pos: "top-[5%] right-[22%]", bg: "linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)", Icon: Instagram },
+  { pos: "top-[5%] right-[22%]", bg: "#E1306C", Icon: Instagram },
   { pos: "top-[6%] right-[4%]", bg: "#229ED9", Icon: Send },
   { pos: "top-[34%] right-[2%]", bg: "#111", label: "𝕏" },
   { pos: "top-[60%] right-[6%]", bg: "#25D366", Icon: MessageCircle },
@@ -23,7 +23,7 @@ const APP_ICONS = [
 
 function Glass({ className, children }) {
   return (
-    <div className={`absolute rounded-2xl bg-white/95 dark:bg-slate-800/90 backdrop-blur border border-white/50 dark:border-white/10 shadow-xl ${className}`}>
+    <div className={`absolute rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg ${className}`}>
       {children}
     </div>
   );
@@ -37,20 +37,17 @@ export default function HeroVisual() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="relative mx-auto w-full max-w-[560px]"
     >
-      {/* glow */}
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-tr from-brand-500/20 via-cyan-400/10 to-transparent blur-2xl" />
-
       {/* portrait */}
       <img
         src={heroWoman}
         alt="Customer receiving an SMS verification code on SocialPulse Global"
         loading="eager"
-        className="w-full aspect-[3/2] object-cover rounded-[28px] shadow-2xl ring-1 ring-white/10"
+        className="w-full aspect-[3/2] object-cover rounded-2xl shadow-lg"
       />
 
       {/* floating app icons over the empty navy space */}
       {APP_ICONS.map((o, i) => (
-        <div key={i} className={`absolute ${o.pos} grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-white shadow-lg ring-1 ring-white/20`} style={{ background: o.bg }}>
+        <div key={i} className={`absolute ${o.pos} grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-white shadow-md`} style={{ background: o.bg }}>
           {o.Icon ? <o.Icon size={17} /> : <span className="font-bold">{o.label}</span>}
         </div>
       ))}
@@ -59,10 +56,10 @@ export default function HeroVisual() {
       <Glass className="top-[8%] left-[3%] w-[47%] max-w-[210px] p-3">
         <div className="flex items-center gap-1.5">
           <span className="grid place-items-center w-5 h-5 rounded-md bg-brand-600 text-white"><MessageCircle size={12} /></span>
-          <span className="text-[9px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wide">SMS Verification</span>
+          <span className="text-[9px] font-semibold text-brand-700 dark:text-brand-400 uppercase tracking-wide">SMS Verification</span>
         </div>
         <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400">Your OTP code</p>
-        <p className="text-xl font-extrabold text-brand-600 dark:text-brand-400 tracking-wider leading-none">482931</p>
+        <p className="text-xl font-bold text-slate-900 dark:text-slate-50 tracking-wider leading-none">482931</p>
         <p className="mt-1 inline-flex items-center gap-1 text-[9px] text-emerald-600 dark:text-emerald-400 font-medium">
           <CheckCircle2 size={10} /> Valid for 10 minutes
         </p>
@@ -71,7 +68,7 @@ export default function HeroVisual() {
       {/* Virtual Numbers card (mid-left, floats off the edge) */}
       <Glass className="top-[45%] -left-[2%] w-[46%] max-w-[205px] p-3 hidden sm:block">
         <div className="flex items-center gap-2">
-          <span className="grid place-items-center w-8 h-8 rounded-lg bg-indigo-500 text-white shrink-0"><Phone size={15} /></span>
+          <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0"><Phone size={15} /></span>
           <p className="text-xs font-bold text-slate-900 dark:text-white">Virtual Numbers</p>
         </div>
         <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
@@ -82,7 +79,7 @@ export default function HeroVisual() {
       {/* VPN & Proxies card (bottom-left) */}
       <Glass className="bottom-[6%] left-[3%] w-[46%] max-w-[205px] p-3">
         <div className="flex items-center gap-2">
-          <span className="grid place-items-center w-8 h-8 rounded-lg bg-emerald-500 text-white shrink-0"><ShieldCheck size={16} /></span>
+          <span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0"><ShieldCheck size={16} /></span>
           <p className="text-xs font-bold text-slate-900 dark:text-white">VPN &amp; Proxies</p>
         </div>
         <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Secure. Private. Access anywhere in the world.</p>
@@ -91,7 +88,7 @@ export default function HeroVisual() {
       {/* Incoming Call (top-right, off edge) */}
       <Glass className="top-[6%] -right-[3%] w-[44%] max-w-[195px] p-3 hidden md:block">
         <div className="flex items-center gap-2">
-          <span className="grid place-items-center w-8 h-8 rounded-full bg-emerald-500 text-white shrink-0 animate-pulse"><PhoneCall size={15} /></span>
+          <span className="grid place-items-center w-8 h-8 rounded-full bg-emerald-600 text-white shrink-0"><PhoneCall size={15} /></span>
           <div className="leading-tight min-w-0">
             <p className="text-[9px] text-slate-500 dark:text-slate-400">Incoming call</p>
             <p className="text-[11px] font-bold text-slate-900 dark:text-white truncate">SocialPulse Global</p>
@@ -102,9 +99,9 @@ export default function HeroVisual() {
 
       {/* Pay Bills & Utilities (bottom-right, off edge) */}
       <Glass className="bottom-[8%] -right-[3%] w-[42%] max-w-[190px] p-3 hidden md:block">
-        <p className="text-[9px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide">Pay Bills &amp; Utilities</p>
+        <p className="text-[9px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Pay Bills &amp; Utilities</p>
         <div className="mt-2 space-y-1.5">
-          {[[Zap, "Electricity", "text-amber-500"], [Wifi, "Internet", "text-sky-500"], [Tv, "Cable TV", "text-violet-500"], [Droplets, "Water", "text-blue-500"]].map(([Ic, label, color], i) => (
+          {[[Zap, "Electricity", "text-slate-500 dark:text-slate-400"], [Wifi, "Internet", "text-slate-500 dark:text-slate-400"], [Tv, "Cable TV", "text-slate-500 dark:text-slate-400"], [Droplets, "Water", "text-slate-500 dark:text-slate-400"]].map(([Ic, label, color], i) => (
             <div key={i} className="flex items-center gap-2">
               <Ic size={13} className={color} />
               <span className="text-[10px] text-slate-600 dark:text-slate-300">{label}</span>

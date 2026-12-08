@@ -150,17 +150,17 @@ function DepositConfirm() {
       >
         <div className="text-center">
           <p className="eyebrow">Checkout</p>
-          <h2 className="text-2xl font-bold heading-gradient mt-1">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mt-1">
             Confirm Deposit
           </h2>
         </div>
 
         <div className="space-y-4 text-center">
-          <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
             <p className="text-sm text-slate-600 dark:text-slate-300">
               You’re about to deposit
             </p>
-            <span className="block text-3xl font-extrabold mt-2 text-slate-900 dark:text-white">
+            <span className="block text-3xl font-bold mt-2 text-slate-900 dark:text-white">
               {amount} {currency}
             </span>
           </div>

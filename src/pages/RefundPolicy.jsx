@@ -88,7 +88,7 @@ export default function RefundPolicy() {
       sections={SECTIONS}
       footer={
         <p>
-          See also our <Link to="/terms" className="text-brand-600 dark:text-brand-400 hover:underline">Terms of Service</Link>.
+          See also our <Link to="/terms" className="text-brand-700 dark:text-brand-400 hover:underline">Terms of Service</Link>.
         </p>
       }
     />

@@ -27,11 +27,11 @@ export default function Notifications() {
 
         {!data ? (
           <div className="space-y-3">
-            {[0, 1, 2].map((i) => <div key={i} className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />)}
+            {[0, 1, 2].map((i) => <div key={i} className="h-24 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />)}
           </div>
         ) : !data.eligible ? (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center">
-            <span className="mx-auto grid place-items-center w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-300">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center">
+            <span className="mx-auto grid place-items-center w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
               <Lock size={22} />
             </span>
             <h2 className="mt-3 font-semibold text-slate-900 dark:text-white">Notifications unlock soon</h2>
@@ -40,14 +40,14 @@ export default function Notifications() {
             </p>
             <div className="mt-4 max-w-xs mx-auto">
               <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-violet-600"
+                <div className="h-full rounded-full bg-brand-600"
                   style={{ width: `${(data.uses / data.required) * 100}%` }} />
               </div>
-              <p className="mt-1.5 text-xs font-medium text-slate-500">{data.uses} of {data.required}</p>
+              <p className="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">{data.uses} of {data.required}</p>
             </div>
           </div>
         ) : data.items.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center">
             <Bell size={28} className="mx-auto text-slate-400" />
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No notifications yet.</p>
           </div>
@@ -59,19 +59,19 @@ export default function Notifications() {
               const ctaCls = "inline-flex items-center rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3 py-1.5";
               return (
                 <li key={n.id} onClick={() => markRead(n.id)}
-                  className={`rounded-2xl border p-4 flex gap-3 transition ${
+                  className={`rounded-xl border p-4 flex gap-3 transition ${
                     n.read
                       ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
                       : "border-brand-200 dark:border-brand-900/60 bg-brand-50/60 dark:bg-brand-950/30"
                   }`}>
-                  <span className={`grid place-items-center w-10 h-10 shrink-0 rounded-xl ${kind.tone}`}>
+                  <span className={`grid place-items-center w-10 h-10 shrink-0 rounded-lg ${kind.tone}`}>
                     <Icon size={20} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{kind.label}</span>
                       {!n.read && <span className="w-2 h-2 rounded-full bg-brand-600" aria-label="Unread" />}
-                      <span className="ml-auto text-[11px] text-slate-400">{when(n.created_at)}</span>
+                      <span className="ml-auto text-[11px] text-slate-500 dark:text-slate-400">{when(n.created_at)}</span>
                     </div>
                     <p className="font-semibold text-slate-900 dark:text-white">{n.title}</p>
                     <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line break-words">{n.body}</p>

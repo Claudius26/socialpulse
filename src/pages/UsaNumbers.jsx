@@ -82,7 +82,7 @@ function SearchableSelect({
         <div className="absolute z-50 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden">
           <div className="p-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <div className="flex items-center gap-2 input px-3 py-2">
-              <Search className="w-4 h-4 text-brand-500 shrink-0" />
+              <Search className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 autoFocus
                 value={query}
@@ -294,7 +294,7 @@ export default function UsaNumbers() {
       }
 
       setPurchaseData(data);
-      setMessage(`✅ Number purchased: ${data.phone_number}`);
+      setMessage(`Number purchased: ${data.phone_number}`);
       // Reflect the held funds in the wallet immediately (balance shows as reduced).
       dispatch(fetchUserProfile(token));
     } catch {
@@ -338,7 +338,7 @@ export default function UsaNumbers() {
       setSmsData(data);
 
       if (data.sms) {
-        setMessage(`📩 Message received: ${data.sms}`);
+        setMessage(`Message received: ${data.sms}`);
         setAutoCheck(false);
         dispatch(fetchUserProfile(token)); // refresh counts/balance after charge
       } else {
@@ -372,7 +372,7 @@ export default function UsaNumbers() {
         setAutoCheck(false);
         setPurchaseData(null);
         setSmsData(null);
-        setMessage("✅ Number cancelled and your hold was released.");
+        setMessage("Number cancelled and your hold was released.");
         dispatch(fetchUserProfile(token));
         return;
       }
@@ -458,7 +458,7 @@ export default function UsaNumbers() {
                 Virtual Numbers
               </p>
               <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-2">
-                USA <span className="heading-gradient">Numbers</span>
+                USA Numbers
               </h1>
             </div>
 
@@ -478,7 +478,7 @@ export default function UsaNumbers() {
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="label flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-brand-500" />
+                    <MessageSquare className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                     Select Platform
                   </label>
 
@@ -524,7 +524,7 @@ export default function UsaNumbers() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 shrink-0">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 shrink-0">
                               <Smartphone className="w-5 h-5" />
                             </span>
                             <p className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base truncate">
@@ -535,7 +535,7 @@ export default function UsaNumbers() {
 
                         <div className="text-right shrink-0">
                           <p className="text-slate-900 dark:text-white font-bold text-base sm:text-lg flex items-center justify-end gap-1">
-                            <Banknote className="w-4 h-4 text-brand-500" />
+                            <Banknote className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                             {pool.price ?? pool.price_with_profit} {pool.currency || "NGN"}
                           </p>
                         </div>
@@ -608,7 +608,7 @@ export default function UsaNumbers() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setAutoCheck(false)}
-                    className="btn btn-lg flex-1 text-white bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-600/20"
+                    className="btn btn-lg flex-1 text-white bg-rose-600 hover:bg-rose-700 shadow-sm"
                   >
                     <XCircle className="w-5 h-5" />
                     Stop Checking
@@ -621,7 +621,7 @@ export default function UsaNumbers() {
                   type="button"
                   onClick={handleCancel}
                   disabled={cancelling || secondsLeft > 600}
-                  className="btn btn-md btn-outline w-full mt-3 text-rose-600 border-rose-300 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn btn-md btn-outline w-full mt-3 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <XCircle className="w-4 h-4" />
                   {/* Cancel unlocks 5 min into the 15-min window (secondsLeft counts 15:00 → 0). */}
@@ -636,7 +636,7 @@ export default function UsaNumbers() {
           )}
 
           {message && (
-            <div className="mt-5 text-center font-medium text-slate-700 dark:text-slate-300 bg-brand-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-sm sm:text-base">
+            <div className="mt-5 text-center font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-lg text-sm sm:text-base">
               {message}
             </div>
           )}

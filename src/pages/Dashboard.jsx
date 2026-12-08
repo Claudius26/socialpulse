@@ -44,14 +44,14 @@ function ActivityCard({ title, icon: Icon, items, onView, renderItem }) {
     <div className="card p-0 overflow-hidden flex flex-col">
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800">
         <span className="inline-flex items-center gap-2 font-semibold text-sm text-slate-900 dark:text-white">
-          <Icon size={16} className="text-brand-500" /> {title}
+          <Icon size={16} className="text-brand-600 dark:text-brand-400" /> {title}
         </span>
-        <button onClick={onView} className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+        <button onClick={onView} className="text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
           View all <ArrowRight size={12} />
         </button>
       </div>
       {items.length === 0 ? (
-        <p className="px-4 py-10 text-center text-sm text-slate-400">Nothing yet.</p>
+        <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">Nothing yet.</p>
       ) : (
         <ul className="divide-y divide-slate-100 dark:divide-slate-800/60">
           {items.map((it, i) => (
@@ -155,10 +155,10 @@ export default function Dashboard() {
   const boostRequests = summary.counts?.boost_requests ?? 0;
 
   const stats = [
-    { title: "Numbers Purchased", value: numbersPurchased, icon: Smartphone, bg: "bg-emerald-50 dark:bg-emerald-950", fg: "text-emerald-600 dark:text-emerald-400", to: "/number_history" },
-    { title: "Boost Requests", value: boostRequests, icon: Rocket, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-600 dark:text-brand-400", to: "/boost_history" },
-    { title: "Total Deposited", value: formatStatMoney(totalDeposited, wallet?.currency), icon: DollarSign, bg: "bg-violet-50 dark:bg-violet-950", fg: "text-violet-600 dark:text-violet-400" },
-    { title: "Total Spent", value: formatStatMoney(overallSpent, wallet?.currency), icon: BarChart3, bg: "bg-rose-50 dark:bg-rose-950", fg: "text-rose-600 dark:text-rose-400" },
+    { title: "Numbers Purchased", value: numbersPurchased, icon: Smartphone, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/number_history" },
+    { title: "Boost Requests", value: boostRequests, icon: Rocket, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/boost_history" },
+    { title: "Total Deposited", value: formatStatMoney(totalDeposited, wallet?.currency), icon: DollarSign, bg: "bg-emerald-50 dark:bg-emerald-950", fg: "text-emerald-700 dark:text-emerald-400" },
+    { title: "Total Spent", value: formatStatMoney(overallSpent, wallet?.currency), icon: BarChart3, bg: "bg-slate-100 dark:bg-slate-800", fg: "text-slate-600 dark:text-slate-300" },
   ];
 
   const recent = summary.recent || {};
@@ -168,14 +168,14 @@ export default function Dashboard() {
 
   // Quick actions. `to` = live route; `soon` = not yet integrated.
   const services = [
-    { title: "USA Numbers", desc: "Instant OTP numbers", icon: Phone, bg: "bg-sky-50 dark:bg-sky-950", fg: "text-sky-600 dark:text-sky-400", to: "/usa_numbers" },
-    { title: "All Countries", desc: "Numbers by country", icon: Globe, bg: "bg-indigo-50 dark:bg-indigo-950", fg: "text-indigo-600 dark:text-indigo-400", to: "/virtual_numbers" },
-    { title: "Buy eSIM", desc: "Data for 190+ countries", icon: Wifi, bg: "bg-teal-50 dark:bg-teal-950", fg: "text-teal-600 dark:text-teal-400", to: "/esim" },
-    { title: "Rent US Number", desc: "Hold a number for days", icon: RefreshCw, bg: "bg-indigo-50 dark:bg-indigo-950", fg: "text-indigo-600 dark:text-indigo-400", to: "/rent_number" },
-    { title: "Boost Social", desc: "Grow your presence", icon: Rocket, bg: "bg-rose-50 dark:bg-rose-950", fg: "text-rose-600 dark:text-rose-400", to: "/boost" },
-    { title: "Transactions", desc: "History & receipts", icon: ReceiptText, bg: "bg-emerald-50 dark:bg-emerald-950", fg: "text-emerald-600 dark:text-emerald-400", to: "/transactions" },
-    { title: "VPN & Proxies", desc: "Fast, secure access", icon: ShieldCheck, bg: "bg-cyan-50 dark:bg-cyan-950", fg: "text-cyan-600 dark:text-cyan-400", soon: true },
-    { title: "Pay Bills", desc: "Utilities & more", icon: Receipt, bg: "bg-amber-50 dark:bg-amber-950", fg: "text-amber-600 dark:text-amber-400", soon: true },
+    { title: "USA Numbers", desc: "Instant OTP numbers", icon: Phone, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/usa_numbers" },
+    { title: "All Countries", desc: "Numbers by country", icon: Globe, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/virtual_numbers" },
+    { title: "Buy eSIM", desc: "Data for 190+ countries", icon: Wifi, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/esim" },
+    { title: "Rent US Number", desc: "Hold a number for days", icon: RefreshCw, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/rent_number" },
+    { title: "Boost Social", desc: "Grow your presence", icon: Rocket, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/boost" },
+    { title: "Transactions", desc: "History & receipts", icon: ReceiptText, bg: "bg-brand-50 dark:bg-brand-950", fg: "text-brand-700 dark:text-brand-300", to: "/transactions" },
+    { title: "VPN & Proxies", desc: "Fast, secure access", icon: ShieldCheck, bg: "bg-slate-100 dark:bg-slate-800", fg: "text-slate-600 dark:text-slate-300", soon: true },
+    { title: "Pay Bills", desc: "Utilities & more", icon: Receipt, bg: "bg-slate-100 dark:bg-slate-800", fg: "text-slate-600 dark:text-slate-300", soon: true },
   ];
 
   const goSoon = (title) => toast.info(`${title} is coming soon.`);
@@ -184,13 +184,12 @@ export default function Dashboard() {
     <div className="min-h-screen w-full bg-slate-50 dark:bg-slate-950">
       <div className="container-app py-6 md:py-10">
         {/* ---- Greeting + wallet balance (funding lives on the Fund Wallet tab) ---- */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-violet-600 text-white p-6 sm:p-8 mb-6 shadow-lg">
-          <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-          <h1 className="relative text-xl sm:text-2xl font-bold break-words">
+        <div className="rounded-xl bg-brand-900 dark:bg-brand-950 border border-brand-900 text-white p-6 sm:p-8 mb-6 shadow-sm">
+          <h1 className="text-xl sm:text-2xl font-semibold text-white break-words">
             Hi, {(user.full_name || user.username || "").trim().split(/\s+/)[0]}
           </h1>
-          <p className="relative mt-5 text-sm text-white/80">Wallet balance</p>
-          <p className="relative mt-1 text-3xl sm:text-4xl font-extrabold tabular-nums break-words">
+          <p className="mt-5 text-sm text-brand-200">Wallet balance</p>
+          <p className="mt-1 text-3xl sm:text-4xl font-bold text-white tabular-nums break-words">
             {formatCurrency(availableBalance(wallet), wallet?.currency)}
           </p>
         </div>
@@ -208,7 +207,7 @@ export default function Dashboard() {
                 onClick={s.to ? () => navigate(s.to) : undefined}
                 className={`card p-4 flex items-center gap-3 min-w-0 ${s.to ? "cursor-pointer card-hover" : ""}`}
               >
-                <span className={`shrink-0 grid place-items-center w-11 h-11 rounded-xl ${s.bg}`}>
+                <span className={`shrink-0 grid place-items-center w-10 h-10 rounded-lg ${s.bg}`}>
                   <Icon size={20} className={s.fg} />
                 </span>
                 <div className="min-w-0">
@@ -240,13 +239,13 @@ export default function Dashboard() {
                     Soon
                   </span>
                 )}
-                <span className={`grid place-items-center w-11 h-11 rounded-xl ${s.bg}`}>
+                <span className={`grid place-items-center w-10 h-10 rounded-lg ${s.bg}`}>
                   <Icon size={20} className={s.fg} />
                 </span>
                 <p className="mt-3 font-semibold text-sm text-slate-900 dark:text-white">{s.title}</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">{s.desc}</p>
                 {!s.soon && (
-                  <span className="mt-2 inline-flex text-brand-600 dark:text-brand-400">
+                  <span className="mt-2 inline-flex text-brand-700 dark:text-brand-400">
                     <ArrowRight size={15} />
                   </span>
                 )}
@@ -282,13 +281,13 @@ export default function Dashboard() {
                 <>
                   <div className="min-w-0">
                     <p className="font-mono text-sm text-slate-800 dark:text-slate-100 truncate">{n.phone_number || "—"}</p>
-                    <p className="text-[11px] text-slate-400 truncate capitalize">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate capitalize">
                       {n.service}{n.country ? ` · ${n.country}` : ""}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className={`text-[11px] font-semibold ${statusClass(n.status)}`}>{n.status}</p>
-                    <p className="text-[11px] text-slate-400">{fmtDate(n.created_at)}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(n.created_at)}</p>
                   </div>
                 </>
               )}
@@ -303,13 +302,13 @@ export default function Dashboard() {
                 <>
                   <div className="min-w-0">
                     <p className="text-sm text-slate-800 dark:text-slate-100 truncate capitalize">{b.platform || b.service}</p>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       {b.quantity ? `${Number(b.quantity).toLocaleString()} · ` : ""}{formatCurrency(b.amount, wallet?.currency)}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className={`text-[11px] font-semibold ${statusClass(b.status)}`}>{b.status}</p>
-                    <p className="text-[11px] text-slate-400">{fmtDate(b.created_at)}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(b.created_at)}</p>
                   </div>
                 </>
               )}
@@ -326,11 +325,11 @@ export default function Dashboard() {
                     <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
                       {formatCurrency(t.amount, t.currency || wallet?.currency)}
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate">Wallet top-up</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Wallet top-up</p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className={`text-[11px] font-semibold ${statusClass(t.status)}`}>{t.status}</p>
-                    <p className="text-[11px] text-slate-400">{fmtDate(t.created_at)}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(t.created_at)}</p>
                   </div>
                 </>
               )}

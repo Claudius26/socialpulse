@@ -90,8 +90,7 @@ function Footer() {
                     rel="noopener noreferrer"
                     aria-label={s.name}
                     title={`Follow us on ${s.name}`}
-                    className="grid place-items-center w-9 h-9 rounded-lg text-white shadow-sm hover:opacity-90 hover:-translate-y-0.5 transition"
-                    style={{ background: s.color }}
+                    className="grid place-items-center w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-brand-700 hover:border-brand-300 dark:hover:text-brand-400 dark:hover:border-brand-800 transition-colors"
                   >
                     <Icon size={18} />
                   </a>
@@ -100,7 +99,7 @@ function Footer() {
                     key={s.name}
                     aria-label={`${s.name} (link coming soon)`}
                     title={`${s.name} — link coming soon`}
-                    className="grid place-items-center w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-default"
+                    className="grid place-items-center w-9 h-9 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-slate-400 dark:text-slate-600 cursor-default"
                   >
                     <Icon size={18} />
                   </span>
@@ -139,14 +138,14 @@ function Footer() {
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">Questions? We're here to help.</p>
             <a
               href="mailto:support@socialpulseglobal.com"
-              className="mt-3 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition break-all"
+              className="mt-3 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 transition break-all"
             >
               <Mail size={16} className="shrink-0" /> support@socialpulseglobal.com
             </a>
             <button
               type="button"
               onClick={openContact}
-              className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline"
             >
               <LifeBuoy size={16} /> Contact support
             </button>

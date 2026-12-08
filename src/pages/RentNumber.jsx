@@ -171,7 +171,7 @@ export default function RentNumber() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-1">
-          <span className="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 text-white shadow-lg">
+          <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
             <Phone size={22} />
           </span>
           <div>
@@ -198,18 +198,18 @@ export default function RentNumber() {
             {/* Plans */}
             <h2 className="mt-8 mb-3 text-lg font-bold text-slate-900 dark:text-white">Choose a rental length</h2>
             {plans.length === 0 ? (
-              <p className="text-slate-400 text-sm">Rentals are temporarily unavailable. Please try again shortly.</p>
+              <p className="text-slate-500 dark:text-slate-400 text-sm">Rentals are temporarily unavailable. Please try again shortly.</p>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {plans.map((p) => (
-                  <div key={p.duration} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+                  <div key={p.duration} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
                     <p className="text-sm text-slate-500 dark:text-slate-400">US number</p>
-                    <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{p.label}</p>
-                    <p className="mt-1 text-lg font-bold text-indigo-600 dark:text-indigo-400">{money(p.price, currency)}</p>
+                    <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{p.label}</p>
+                    <p className="mt-1 text-lg font-bold text-brand-700 dark:text-brand-400">{money(p.price, currency)}</p>
                     <button
                       onClick={() => rent(p.duration)}
                       disabled={!!renting}
-                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 text-sm disabled:opacity-50"
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 text-sm disabled:opacity-50"
                     >
                       {renting === p.duration ? <Loader2 size={16} className="animate-spin" /> : <Phone size={16} />}
                       {renting === p.duration ? "Renting…" : "Rent this number"}
@@ -222,13 +222,13 @@ export default function RentNumber() {
             {/* My rentals */}
             <div className="mt-10 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">My rentals</h2>
-              <button onClick={loadMine} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+              <button onClick={loadMine} className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <RefreshCw size={14} /> Refresh
               </button>
             </div>
 
             {rentals.length === 0 ? (
-              <div className="mt-4 text-center py-12 text-slate-400 text-sm">
+              <div className="mt-4 text-center py-12 text-slate-500 dark:text-slate-400 text-sm">
                 <Inbox size={28} className="mx-auto mb-2 opacity-60" /> No rentals yet.
               </div>
             ) : (
@@ -238,13 +238,13 @@ export default function RentNumber() {
                   const expired = cd.expired || r.status === "expired";
                   const sms = smsData[r.id];
                   return (
-                    <div key={r.id} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+                    <div key={r.id} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
                       <div className="flex flex-wrap items-center gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <p className="text-lg font-bold text-slate-900 dark:text-white">{fmtNumber(r.number) || "assigning…"}</p>
                             {r.number && (
-                              <button onClick={() => copy(r.number)} className="text-slate-400 hover:text-slate-600" title="Copy">
+                              <button onClick={() => copy(r.number)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Copy">
                                 <Copy size={14} />
                               </button>
                             )}
@@ -252,14 +252,14 @@ export default function RentNumber() {
                           <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center flex-wrap gap-1.5 mt-1">
                             <Clock size={12} />
                             {expired ? (
-                              <span className="font-semibold text-rose-500">Expired — reactivate to keep this number</span>
+                              <span className="font-semibold text-rose-600 dark:text-rose-400">Expired — reactivate to keep this number</span>
                             ) : (
                               <span className="inline-flex items-center gap-1">
                                 <span className="font-mono font-bold tabular-nums text-sm text-slate-800 dark:text-slate-100">{cd.text}</span>
                                 <span>left</span>
                               </span>
                             )}
-                            <span className="text-slate-400">· {r.duration_label} · {money(r.amount_charged, r.charged_currency)}</span>
+                            <span className="text-slate-500 dark:text-slate-400">· {r.duration_label} · {money(r.amount_charged, r.charged_currency)}</span>
                           </p>
                         </div>
                         <span className={`text-[11px] font-bold uppercase px-2 py-1 rounded-full ${
@@ -279,7 +279,7 @@ export default function RentNumber() {
                             </button>
                           )}
                           {expired && (
-                            <button onClick={() => reactivate(r)} disabled={reactivating === r.id} className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 text-sm font-semibold disabled:opacity-50">
+                            <button onClick={() => reactivate(r)} disabled={reactivating === r.id} className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 text-sm font-semibold disabled:opacity-50">
                               {reactivating === r.id ? <Loader2 size={14} className="animate-spin" /> : <RotateCw size={14} />} Reactivate
                             </button>
                           )}
@@ -290,14 +290,14 @@ export default function RentNumber() {
                       {smsFor === r.id && (
                         <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                           {sms?.loading ? (
-                            <p className="text-sm text-slate-400 flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> Checking for messages…</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> Checking for messages…</p>
                           ) : sms?.messages?.length ? (
                             <div className="space-y-2">
                               {sms.messages.map((m, i) => (
                                 <div key={i} className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3">
                                   <div className="flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-slate-500">{m.from || "Unknown"}</span>
-                                    {m.code && <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{m.code}</span>}
+                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{m.from || "Unknown"}</span>
+                                    {m.code && <span className="text-xs font-bold text-brand-700 dark:text-brand-400">{m.code}</span>}
                                   </div>
                                   <p className="text-sm text-slate-800 dark:text-slate-200 mt-1 break-words">{m.text}</p>
                                 </div>
@@ -305,8 +305,8 @@ export default function RentNumber() {
                             </div>
                           ) : (
                             <div className="flex items-center justify-between">
-                              <p className="text-sm text-slate-400">No messages yet. Texts from people and OTP codes from apps appear here as they arrive.</p>
-                              <button onClick={() => fetchSms(r.id)} className="text-xs text-indigo-500 hover:underline">Refresh</button>
+                              <p className="text-sm text-slate-500 dark:text-slate-400">No messages yet. Texts from people and OTP codes from apps appear here as they arrive.</p>
+                              <button onClick={() => fetchSms(r.id)} className="text-xs text-brand-700 dark:text-brand-400 hover:underline">Refresh</button>
                             </div>
                           )}
                         </div>
@@ -323,36 +323,36 @@ export default function RentNumber() {
       {/* Send SMS modal */}
       {sendModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => !sending && setSendModal(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-bold text-slate-900 dark:text-white">Send SMS</h3>
-              <button onClick={() => !sending && setSendModal(null)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button>
+              <button onClick={() => !sending && setSendModal(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={18} /></button>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">From {fmtNumber(sendModal.rental.number)}</p>
 
-            <label className="text-xs font-semibold text-slate-500">Send to (number)</label>
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">Send to (number)</label>
             <input
               value={sendTo}
               onChange={(e) => setSendTo(e.target.value)}
               placeholder="e.g. 12025550143"
-              className="w-full mt-1 mb-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+              className="w-full mt-1 mb-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
             />
 
-            <label className="text-xs font-semibold text-slate-500">Message</label>
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">Message</label>
             <textarea
               rows={3}
               maxLength={160}
               value={sendContent}
               onChange={(e) => setSendContent(e.target.value)}
               placeholder="Your message…"
-              className="w-full mt-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 resize-none"
+              className="w-full mt-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 resize-none"
             />
-            <p className="text-right text-[11px] text-slate-400 mt-1">{sendContent.length}/160</p>
+            <p className="text-right text-[11px] text-slate-500 dark:text-slate-400 mt-1">{sendContent.length}/160</p>
 
             <button
               onClick={sendSms}
               disabled={sending}
-              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 text-sm disabled:opacity-50"
+              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 text-sm disabled:opacity-50"
             >
               {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
               {sending ? "Sending…" : "Send SMS"}

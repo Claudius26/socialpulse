@@ -6,23 +6,125 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Design system — SocialPulse "Modern SaaS" theme
-   Brand: indigo -> violet on a slate neutral scale.
+   Design system: warm ash neutrals + golden-brown brand.
+   Light mode sits on a pale ash; dark mode on a warm charcoal (not blue-black).
+   Every palette the old indigo/violet look used is repointed here, so a stray
+   `violet-600` or `indigo-500` renders in the brand brown instead of purple.
    --------------------------------------------------------------------------- */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-  --color-brand-950: #1e1b4b;
+  /* Brand: golden brown (caramel to bronze). 600 is the main action colour. */
+  --color-brand-50: #fbf7f0;
+  --color-brand-100: #f4ead8;
+  --color-brand-200: #e8d4b0;
+  --color-brand-300: #d9b884;
+  --color-brand-400: #c99c5d;
+  --color-brand-500: #b5823f;
+  --color-brand-600: #9a6a31;
+  --color-brand-700: #7d552a;
+  --color-brand-800: #644527;
+  --color-brand-900: #523a23;
+  --color-brand-950: #2e2012;
+
+  /* Neutrals: light ash. `slate` and `gray` both use it so every page matches. */
+  --color-slate-50: #f6f5f2;
+  --color-slate-100: #eeece8;
+  --color-slate-200: #e0ddd7;
+  --color-slate-300: #c9c5bd;
+  --color-slate-400: #a19c93;
+  --color-slate-500: #7b766d;
+  --color-slate-600: #5d5951;
+  --color-slate-700: #46433d;
+  --color-slate-800: #2f2d29;
+  --color-slate-900: #21201d;
+  --color-slate-950: #161513;
+
+  --color-gray-50: #f6f5f2;
+  --color-gray-100: #eeece8;
+  --color-gray-200: #e0ddd7;
+  --color-gray-300: #c9c5bd;
+  --color-gray-400: #a19c93;
+  --color-gray-500: #7b766d;
+  --color-gray-600: #5d5951;
+  --color-gray-700: #46433d;
+  --color-gray-800: #2f2d29;
+  --color-gray-900: #21201d;
+  --color-gray-950: #161513;
+
+  /* Retired purples: alias to deeper brand tones. */
+  --color-violet-50: #fbf7f0;
+  --color-violet-100: #f4ead8;
+  --color-violet-200: #e8d4b0;
+  --color-violet-300: #d9b884;
+  --color-violet-400: #b5823f;
+  --color-violet-500: #9a6a31;
+  --color-violet-600: #7d552a;
+  --color-violet-700: #644527;
+  --color-violet-800: #523a23;
+  --color-violet-900: #3f2c1a;
+  --color-violet-950: #2e2012;
+
+  --color-indigo-50: #fbf7f0;
+  --color-indigo-100: #f4ead8;
+  --color-indigo-200: #e8d4b0;
+  --color-indigo-300: #d9b884;
+  --color-indigo-400: #c99c5d;
+  --color-indigo-500: #b5823f;
+  --color-indigo-600: #9a6a31;
+  --color-indigo-700: #7d552a;
+  --color-indigo-800: #644527;
+  --color-indigo-900: #523a23;
+  --color-indigo-950: #2e2012;
+
+  --color-purple-50: #fbf7f0;
+  --color-purple-100: #f4ead8;
+  --color-purple-200: #e8d4b0;
+  --color-purple-300: #d9b884;
+  --color-purple-400: #b5823f;
+  --color-purple-500: #9a6a31;
+  --color-purple-600: #7d552a;
+  --color-purple-700: #644527;
+  --color-purple-800: #523a23;
+  --color-purple-900: #3f2c1a;
+  --color-purple-950: #2e2012;
+
+  --color-fuchsia-50: #fbf7f0;
+  --color-fuchsia-100: #f4ead8;
+  --color-fuchsia-200: #e8d4b0;
+  --color-fuchsia-300: #d9b884;
+  --color-fuchsia-400: #b5823f;
+  --color-fuchsia-500: #9a6a31;
+  --color-fuchsia-600: #7d552a;
+  --color-fuchsia-700: #644527;
+  --color-fuchsia-800: #523a23;
+  --color-fuchsia-900: #3f2c1a;
+  --color-fuchsia-950: #2e2012;
+
+  /* Info blue: a muted steel blue instead of neon sky/cyan. */
+  --color-sky-50: #f2f5f7;
+  --color-sky-100: #e1e8ed;
+  --color-sky-200: #c5d3dc;
+  --color-sky-300: #9fb5c3;
+  --color-sky-400: #7593a6;
+  --color-sky-500: #58778b;
+  --color-sky-600: #476274;
+  --color-sky-700: #3b505f;
+  --color-sky-800: #33434f;
+  --color-sky-900: #2d3943;
+  --color-sky-950: #1b242b;
+
+  --color-cyan-50: #f2f5f7;
+  --color-cyan-100: #e1e8ed;
+  --color-cyan-200: #c5d3dc;
+  --color-cyan-300: #9fb5c3;
+  --color-cyan-400: #7593a6;
+  --color-cyan-500: #58778b;
+  --color-cyan-600: #476274;
+  --color-cyan-700: #3b505f;
+  --color-cyan-800: #33434f;
+  --color-cyan-900: #2d3943;
+  --color-cyan-950: #1b242b;
 }
 
 @layer base {
@@ -41,11 +143,14 @@
   h2,
   h3,
   h4 {
-    @apply tracking-tight text-slate-900 dark:text-white;
+    @apply tracking-tight text-slate-900 dark:text-slate-50;
   }
   /* Offset anchor scrolling so sections aren't hidden behind the fixed navbar */
   section[id] {
     scroll-margin-top: 88px;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
   }
 }
 
@@ -54,9 +159,9 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Buttons: compose `btn btn-md btn-primary` */
+  /* Buttons: compose `btn btn-md btn-primary`. Solid fills, no gradients. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:scale-[0.98] focus:outline-none disabled:opacity-60 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-sm {
     @apply px-3.5 py-2 text-sm;
@@ -68,10 +173,10 @@
     @apply px-6 py-3 text-base;
   }
   .btn-primary {
-    @apply text-white bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 shadow-lg shadow-brand-600/20;
+    @apply text-white bg-brand-600 hover:bg-brand-700 shadow-sm;
   }
   .btn-secondary {
-    @apply text-brand-700 dark:text-brand-200 bg-brand-50 dark:bg-brand-950 hover:bg-brand-100 border border-brand-100 dark:border-brand-900;
+    @apply text-brand-800 dark:text-brand-200 bg-brand-50 dark:bg-brand-950 hover:bg-brand-100 dark:hover:bg-brand-900 border border-brand-200 dark:border-brand-900;
   }
   .btn-outline {
     @apply text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800;
@@ -81,27 +186,28 @@
   }
 
   .card {
-    @apply rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm;
+    @apply rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm;
   }
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+    @apply transition-shadow duration-200 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700;
   }
 
   .input {
-    @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-sm transition focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30;
+    @apply w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25;
   }
   .label {
     @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5;
   }
 
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400;
+    @apply text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400;
   }
   .section {
     @apply py-16 md:py-24;
   }
+  /* Kept for compatibility: now a plain brand-coloured heading, not gradient text. */
   .heading-gradient {
-    @apply bg-gradient-to-r from-brand-600 to-violet-600 bg-clip-text text-transparent;
+    @apply text-brand-700 dark:text-brand-400;
   }
 }
 
@@ -171,20 +277,20 @@
   padding: 0.625rem 0.875rem 0.625rem 3.25rem;
   font-size: 1rem;
   line-height: 1.5;
-  color: #0f172a;
+  color: #21201d;
   background-color: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c9c5bd;
   border-radius: 0.75rem;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   transition: border-color .15s, box-shadow .15s;
 }
 .react-tel-input .form-control:focus {
   outline: none;
-  border-color: #6366f1;          /* indigo brand-500 */
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, .25);
+  border-color: #b5823f;          /* brand-500 (golden brown) */
+  box-shadow: 0 0 0 3px rgba(181, 130, 63, .25);
 }
 .react-tel-input .form-control:disabled {
-  background-color: #f1f5f9;
+  background-color: #eeece8;
   cursor: not-allowed;
   opacity: .65;
 }
@@ -198,22 +304,22 @@
   border: none;
   border-radius: 0.75rem 0 0 0.75rem;
 }
-.react-tel-input .flag-dropdown { border-right: 1px solid #e2e8f0; }
+.react-tel-input .flag-dropdown { border-right: 1px solid #e0ddd7; }
 
 /* Dark theme */
 .dark .react-tel-input .form-control {
-  color: #f1f5f9;
-  background-color: #0f172a;
-  border-color: #334155;
+  color: #eeece8;
+  background-color: #21201d;
+  border-color: #46433d;
 }
-.dark .react-tel-input .form-control:disabled { background-color: #1e293b; }
-.dark .react-tel-input .flag-dropdown { border-right-color: #334155; }
+.dark .react-tel-input .form-control:disabled { background-color: #2f2d29; }
+.dark .react-tel-input .flag-dropdown { border-right-color: #46433d; }
 .dark .react-tel-input .country-list {
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background-color: #21201d;
+  color: #eeece8;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 .dark .react-tel-input .country-list .country:hover,
 .dark .react-tel-input .country-list .country.highlight {
-  background-color: #1e293b;
+  background-color: #2f2d29;
 }

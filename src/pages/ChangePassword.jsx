@@ -76,7 +76,7 @@ function ChangePassword() {
       <div className="container-app max-w-md">
         <div className="card p-6 sm:p-8 space-y-8">
           <div className="text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 text-white shadow-lg shadow-brand-600/20">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
               <KeyRound size={26} />
             </div>
             <p className="eyebrow">Account security</p>

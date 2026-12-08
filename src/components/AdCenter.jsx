@@ -115,7 +115,7 @@ export default function AdCenter() {
           return (
             <div
               key={ad.id}
-              className="relative shrink-0 w-[340px] max-w-[85vw] snap-center rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+              className="relative shrink-0 w-[340px] max-w-[85vw] snap-center rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
             >
               {/* Close / countdown control */}
               {locked ? (
@@ -172,7 +172,7 @@ export default function AdCenter() {
                   {ad.cta_label && ad.cta_url && (
                     <button
                       onClick={() => clickCta(ad)}
-                      className="mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 text-sm"
+                      className="mt-3 w-full rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 text-sm"
                     >
                       {ad.cta_label}
                     </button>

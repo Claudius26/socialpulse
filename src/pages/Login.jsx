@@ -84,7 +84,7 @@ function Login() {
     <AuthShell>
       <div>
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          Welcome back! <span className="align-middle">👋</span>
+          Welcome back
         </h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Log in to access your virtual numbers and manage your account.
@@ -99,8 +99,8 @@ function Login() {
               onClick={() => setTab(k)}
               className={`-mb-px pb-2 border-b-2 transition ${
                 tab === k
-                  ? "border-brand-600 text-brand-600 dark:text-brand-400"
-                  : "border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                  ? "border-brand-600 text-brand-700 dark:text-brand-400 dark:border-brand-400"
+                  : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               }`}
             >
               {label}
@@ -109,7 +109,7 @@ function Login() {
         </div>
 
         {(authError || localError) && (
-          <div className="mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-sm">
+          <div className="mt-4 p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-sm">
             {localError || authError}
           </div>
         )}
@@ -148,7 +148,7 @@ function Login() {
               </button>
             </div>
             <div className="mt-2 text-right">
-              <Link to="/forgot-password" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">
+              <Link to="/forgot-password" className="text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -168,7 +168,7 @@ function Login() {
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Don&rsquo;t have an account?{" "}
-          <Link to="/register" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+          <Link to="/register" className="font-semibold text-brand-700 dark:text-brand-400 hover:underline">
             Sign up
           </Link>
         </p>

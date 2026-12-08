@@ -11,12 +11,12 @@ export default function LegalPage({ title, icon, intro, sections, footer }) {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="container-app py-8 md:py-12 max-w-3xl">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-brand-600 dark:text-brand-400 hover:underline mb-6">
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-brand-700 dark:text-brand-400 hover:underline mb-6">
           <ArrowLeft size={16} /> Back
         </Link>
 
         <div className="flex items-center gap-3">
-          <span className="grid place-items-center w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+          <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
             <Icon size={22} />
           </span>
           <div>
@@ -29,12 +29,12 @@ export default function LegalPage({ title, icon, intro, sections, footer }) {
           <p className="mt-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{intro}</p>
         )}
 
-        <nav className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+        <nav className="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Contents</p>
           <ol className="mt-2 grid gap-1 sm:grid-cols-2 text-sm">
             {sections.map((s, i) => (
               <li key={s.h}>
-                <a href={`#s${i}`} className="text-brand-600 dark:text-brand-400 hover:underline">{s.h}</a>
+                <a href={`#s${i}`} className="text-brand-700 dark:text-brand-400 hover:underline">{s.h}</a>
               </li>
             ))}
           </ol>
@@ -66,20 +66,20 @@ export default function LegalPage({ title, icon, intro, sections, footer }) {
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-xs text-slate-500 dark:text-slate-400 space-y-2">
+        <div className="mt-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-xs text-slate-500 dark:text-slate-400 space-y-2">
           {footer}
           <p>
             {COMPANY.legalName} · CAC {COMPANY.registration} ·{" "}
-            <a href={COMPANY.certificateUrl} target="_blank" rel="noopener noreferrer" className="text-brand-600 dark:text-brand-400 hover:underline">View certificate</a>
+            <a href={COMPANY.certificateUrl} target="_blank" rel="noopener noreferrer" className="text-brand-700 dark:text-brand-400 hover:underline">View certificate</a>
             {" · "}{COMPANY.address} ·{" "}
-            <a href={`mailto:${COMPANY.email}`} className="text-brand-600 dark:text-brand-400 hover:underline">{COMPANY.email}</a>
+            <a href={`mailto:${COMPANY.email}`} className="text-brand-700 dark:text-brand-400 hover:underline">{COMPANY.email}</a>
           </p>
           <p>
-            <Link to="/terms" className="text-brand-600 dark:text-brand-400 hover:underline">Terms of Service</Link>
+            <Link to="/terms" className="text-brand-700 dark:text-brand-400 hover:underline">Terms of Service</Link>
             {" · "}
-            <Link to="/privacy" className="text-brand-600 dark:text-brand-400 hover:underline">Privacy Policy</Link>
+            <Link to="/privacy" className="text-brand-700 dark:text-brand-400 hover:underline">Privacy Policy</Link>
             {" · "}
-            <Link to="/refund-policy" className="text-brand-600 dark:text-brand-400 hover:underline">Refund Policy</Link>
+            <Link to="/refund-policy" className="text-brand-700 dark:text-brand-400 hover:underline">Refund Policy</Link>
           </p>
         </div>
       </div>

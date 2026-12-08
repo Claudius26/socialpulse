@@ -98,7 +98,7 @@ function SearchableSelect({
           {/* Search input INSIDE dropdown */}
           <div className="p-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <div className="flex items-center gap-2 input px-3 py-2">
-              <Search className="w-4 h-4 text-brand-500 shrink-0" />
+              <Search className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 autoFocus
                 value={query}
@@ -331,7 +331,7 @@ export default function VirtualNumbers() {
       }
 
       setPurchaseData(data);
-      setMessage(`✅ Number purchased: ${data.phone_number}`);
+      setMessage(`Number purchased: ${data.phone_number}`);
       // Reflect the held funds in the wallet immediately (balance shows as reduced).
       dispatch(fetchUserProfile(token));
     } catch {
@@ -375,7 +375,7 @@ export default function VirtualNumbers() {
       setSmsData(data);
 
       if (data.sms) {
-        setMessage(`📩 Message received: ${data.sms}`);
+        setMessage(`Message received: ${data.sms}`);
         setAutoCheck(false);
         dispatch(fetchUserProfile(token)); // refresh counts/balance after charge
       } else {
@@ -410,7 +410,7 @@ export default function VirtualNumbers() {
         setAutoCheck(false);
         setPurchaseData(null);
         setSmsData(null);
-        setMessage("✅ Number cancelled and your hold was released.");
+        setMessage("Number cancelled and your hold was released.");
         dispatch(fetchUserProfile(token));
         return;
       }
@@ -497,7 +497,7 @@ export default function VirtualNumbers() {
                 Virtual Numbers
               </p>
               <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-2">
-                Global <span className="heading-gradient">Numbers</span>
+                Global Numbers
               </h1>
             </div>
 
@@ -518,7 +518,7 @@ export default function VirtualNumbers() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="label flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-brand-500" />
+                    <Globe className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                     Select Country
                   </label>
 
@@ -535,7 +535,7 @@ export default function VirtualNumbers() {
 
                 <div>
                   <label className="label flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-brand-500" />
+                    <MessageSquare className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                     Select Platform
                   </label>
 
@@ -555,7 +555,7 @@ export default function VirtualNumbers() {
                   reliability difference shown up front. */}
               {servers.length > 0 && (
                 <div className="mb-4">
-                  <p className="text-xs font-semibold text-slate-500 mb-2">Choose a server</p>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Choose a server</p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {servers.map((sv) => {
                       const active = selectedServer === sv.key;
@@ -564,10 +564,10 @@ export default function VirtualNumbers() {
                           key={sv.key}
                           type="button"
                           onClick={() => setSelectedServer(sv.key)}
-                          className={`text-left rounded-xl border p-3 transition ${
+                          className={`text-left rounded-lg border p-3 transition ${
                             active
                               ? "border-brand-500 ring-2 ring-brand-500/30 bg-brand-50 dark:bg-brand-950/30"
-                              : "border-slate-200 dark:border-slate-700 hover:border-brand-300"
+                              : "border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-800"
                           }`}
                         >
                           <div className="flex items-center justify-between">
@@ -619,7 +619,7 @@ export default function VirtualNumbers() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 shrink-0">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 shrink-0">
                               <Globe className="w-5 h-5" />
                             </span>
                             <p className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base truncate">
@@ -633,7 +633,7 @@ export default function VirtualNumbers() {
 
                         <div className="text-right shrink-0">
                           <p className="text-slate-900 dark:text-white font-bold text-base sm:text-lg flex items-center justify-end gap-1">
-                            <Banknote className="w-4 h-4 text-brand-500" />
+                            <Banknote className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                             {pool.price ?? pool.price_with_profit} {pool.currency || "NGN"}
                           </p>
                         </div>
@@ -707,7 +707,7 @@ export default function VirtualNumbers() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setAutoCheck(false)}
-                    className="btn btn-lg flex-1 text-white bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-600/20"
+                    className="btn btn-lg flex-1 text-white bg-rose-600 hover:bg-rose-700 shadow-sm"
                   >
                     <XCircle className="w-5 h-5" />
                     Stop Checking
@@ -720,7 +720,7 @@ export default function VirtualNumbers() {
                   type="button"
                   onClick={handleCancel}
                   disabled={cancelling || secondsLeft > 600}
-                  className="btn btn-md btn-outline w-full mt-3 text-rose-600 border-rose-300 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn btn-md btn-outline w-full mt-3 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <XCircle className="w-4 h-4" />
                   {/* Cancel unlocks 5 min into the 15-min window (secondsLeft counts 15:00 → 0). */}
@@ -735,7 +735,7 @@ export default function VirtualNumbers() {
           )}
 
           {message && (
-            <div className="mt-5 text-center font-medium text-slate-700 dark:text-slate-300 bg-brand-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-sm sm:text-base">
+            <div className="mt-5 text-center font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-lg text-sm sm:text-base">
               {message}
             </div>
           )}

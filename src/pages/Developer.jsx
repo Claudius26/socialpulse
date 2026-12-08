@@ -88,7 +88,7 @@ export default function Developer() {
       if (!r.ok) throw new Error(data.error || "Failed");
       setTopupAmount("");
       setWithdrawAmount("");
-      setMsg(direction === "topup" ? "✅ Moved to API credit." : "✅ Moved back to wallet.");
+      setMsg(direction === "topup" ? "Moved to API credit." : "Moved back to wallet.");
       loadCredit();
     } catch (e) {
       setMsg(e.message);
@@ -115,7 +115,7 @@ export default function Developer() {
         {/* ===== Your API Key ===== */}
         <div className="card p-6 mb-6">
           <div className="flex items-start gap-3 mb-5">
-            <span className="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 text-white shrink-0">
+            <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0">
               <KeyRound size={20} />
             </span>
             <div>
@@ -127,7 +127,7 @@ export default function Developer() {
           </div>
 
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Access token</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Access token</p>
             <div className="flex items-center gap-3">
               <code className="flex-1 min-w-0 truncate font-mono text-sm text-slate-800 dark:text-slate-200">
                 {!hasKey
@@ -152,7 +152,7 @@ export default function Developer() {
                     className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition shrink-0"
                     title="Copy"
                   >
-                    {copied ? <Check size={18} className="text-emerald-500" /> : <Copy size={18} />}
+                    {copied ? <Check size={18} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={18} />}
                   </button>
                 </>
               )}
@@ -161,7 +161,7 @@ export default function Developer() {
 
           <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <p className="text-sm text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
-              <ShieldCheck size={16} className="text-amber-500" />
+              <ShieldCheck size={16} className="text-amber-600 dark:text-amber-400" />
               Keep this key secret. Never share it publicly.
             </p>
             <button onClick={regenerate} disabled={busy} className="btn btn-md btn-primary shrink-0">
@@ -174,17 +174,17 @@ export default function Developer() {
         {/* ===== API Credit ===== */}
         <div className="card p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
-            <Wallet className="w-5 h-5 text-brand-500" />
+            <Wallet className="w-5 h-5 text-brand-600 dark:text-brand-400" />
             <h2 className="font-bold text-slate-900 dark:text-white">API Credit</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-4 mb-5">
-            <div className="rounded-xl bg-brand-50 dark:bg-brand-950 p-4">
+            <div className="rounded-lg bg-brand-50 dark:bg-brand-950 border border-brand-100 dark:border-brand-900 p-4">
               <p className="text-xs text-slate-500 dark:text-slate-400">Available API credit</p>
               <p className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                 {cur} {Number(credit?.api_available ?? 0).toFixed(2)}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-100 dark:bg-slate-800 p-4">
+            <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 p-4">
               <p className="text-xs text-slate-500 dark:text-slate-400">Main wallet balance</p>
               <p className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                 {cur} {Number(credit?.wallet_balance ?? 0).toFixed(2)}
@@ -208,7 +208,7 @@ export default function Developer() {
                   <button
                     type="button"
                     onClick={() => setTopupAmount(String(credit?.wallet_available ?? 0))}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-600 dark:text-brand-400 px-2 py-1 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-950"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-700 dark:text-brand-400 px-2 py-1 rounded-md hover:bg-brand-50 dark:hover:bg-brand-950"
                   >
                     Max
                   </button>
@@ -233,7 +233,7 @@ export default function Developer() {
                   <button
                     type="button"
                     onClick={() => setWithdrawAmount(String(credit?.api_available ?? 0))}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-600 dark:text-brand-400 px-2 py-1 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-950"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-700 dark:text-brand-400 px-2 py-1 rounded-md hover:bg-brand-50 dark:hover:bg-brand-950"
                   >
                     Max
                   </button>
@@ -244,13 +244,13 @@ export default function Developer() {
               </div>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
             API credit is funded only from your wallet — there is no free credit.
           </p>
         </div>
 
         {msg && (
-          <div className="mb-6 text-sm text-center text-slate-700 dark:text-slate-300 bg-brand-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
+          <div className="mb-6 text-sm text-center text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-lg">
             {msg}
           </div>
         )}
@@ -260,19 +260,19 @@ export default function Developer() {
           href={DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="block mb-6 rounded-2xl bg-gradient-to-r from-brand-600 to-violet-600 p-6 text-white"
+          className="card card-hover block mb-6 p-6"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="grid place-items-center w-11 h-11 rounded-xl bg-white/20 shrink-0">
+              <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 shrink-0">
                 <BookOpen size={20} />
               </span>
               <div>
-                <h2 className="font-bold">API Documentation</h2>
-                <p className="text-sm text-white/85">Full endpoint reference, examples, and response formats</p>
+                <h2 className="font-bold text-slate-900 dark:text-white">API Documentation</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Full endpoint reference, examples, and response formats</p>
               </div>
             </div>
-            <span className="btn btn-md bg-white text-brand-700 hover:bg-slate-100 shrink-0">
+            <span className="btn btn-md btn-primary shrink-0">
               View Documentation <ArrowRight size={16} />
             </span>
           </div>
@@ -281,7 +281,7 @@ export default function Developer() {
         {/* ===== Security Best Practices ===== */}
         <div className="card p-6">
           <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck className="w-5 h-5 text-amber-500" />
+            <ShieldCheck className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             <h2 className="font-bold text-slate-900 dark:text-white">Security Best Practices</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-4 text-sm">
@@ -294,7 +294,7 @@ export default function Developer() {
               const Icon = t.icon;
               return (
                 <div key={i} className="flex gap-3">
-                  <Icon size={18} className="text-amber-500 mt-0.5 shrink-0" />
+                  <Icon size={18} className="text-slate-500 dark:text-slate-400 mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-slate-800 dark:text-slate-200">{t.title}</p>
                     <p className="text-slate-500 dark:text-slate-400">{t.desc}</p>

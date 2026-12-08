@@ -71,11 +71,11 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
   const MenuItem = ({ label, icon: Icon, onClick }) => (
     <button
       onClick={onClick}
-      className="group w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left transition-all duration-200
-                 hover:bg-white/10 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-white/20"
+      className="group w-full flex items-center gap-3 rounded-lg px-3 py-3 text-left transition-colors duration-200
+                 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
     >
       {Icon ? (
-        <span className="grid place-items-center w-10 h-10 rounded-xl bg-white/10 group-hover:bg-white/15 transition">
+        <span className="grid place-items-center w-10 h-10 rounded-lg bg-white/10 group-hover:bg-white/15 transition">
           <Icon size={18} className="text-white/90" />
         </span>
       ) : null}
@@ -111,8 +111,7 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
         ].join(" ")}
       >
 
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-800 via-brand-900 to-slate-950 dark:from-slate-900 dark:via-slate-900 dark:to-black" />
-        <div className="absolute inset-0 opacity-50 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_55%)]" />
+        <div className="absolute inset-0 bg-slate-900 dark:bg-slate-950 border-r border-slate-800" />
         <div className="relative h-full flex flex-col">
 
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
@@ -126,7 +125,7 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
             {!isFixedSidebar && (
               <button
                 onClick={toggleSidebar}
-                className="p-2 rounded-xl hover:bg-white/10 transition active:scale-95"
+                className="p-2 rounded-lg hover:bg-white/10 transition"
                 aria-label="Close sidebar"
               >
                 <X size={18} />
@@ -138,9 +137,9 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
           <div className="flex-1 overflow-y-auto overscroll-contain no-scrollbar px-4 py-4">
 
             {user && (
-              <div className="mb-5 rounded-2xl bg-white/10 border border-white/10 p-4 shadow-sm">
+              <div className="mb-5 rounded-xl bg-white/5 border border-white/10 p-4">
                 <p className="text-xs text-white/70">Wallet Balance</p>
-                <p className="text-2xl font-extrabold mt-1">
+                <p className="text-2xl font-bold mt-1">
                   {user?.wallet
                     ? `${user.wallet.currency} ${(
                         availableBalance(user.wallet) +
@@ -181,20 +180,20 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
             </nav>
 
             {!user && (
-              <div className="mt-6 rounded-2xl bg-white/10 border border-white/10 p-4">
+              <div className="mt-6 rounded-xl bg-white/5 border border-white/10 p-4">
                 <p className="text-sm text-white/80">
                   Log in to purchase numbers, boost services, and manage your wallet.
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-3">
                   <button
                     onClick={() => handleNavClick("/login")}
-                    className="w-full rounded-xl bg-white text-blue-900 font-bold py-3 hover:bg-white/90 transition active:scale-[0.99]"
+                    className="w-full rounded-lg bg-brand-600 text-white font-semibold py-3 hover:bg-brand-700 transition-colors"
                   >
                     Login
                   </button>
                   <button
                     onClick={() => handleNavClick("/register")}
-                    className="w-full rounded-xl border border-white/40 py-3 font-bold hover:bg-white/10 transition active:scale-[0.99]"
+                    className="w-full rounded-lg border border-white/30 py-3 font-semibold hover:bg-white/10 transition-colors"
                   >
                     Create Account
                   </button>
@@ -207,13 +206,13 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
             <div className="border-t border-white/10 p-4">
               <button
                 onClick={toggleAccountMenu}
-                className="w-full flex items-center justify-between rounded-2xl bg-white/10 hover:bg-white/12 border border-white/10 px-4 py-3 transition active:scale-[0.99]"
+                className="w-full flex items-center justify-between rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-3 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={accountIcon}
                     alt="Account"
-                    className="w-10 h-10 rounded-2xl border border-white/20 object-cover dark:invert"
+                    className="w-10 h-10 rounded-full border border-white/20 object-cover dark:invert"
                   />
                   <div className="text-left min-w-0">
                     <p className="font-semibold text-[13px] truncate">
@@ -233,7 +232,7 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
                 className={`grid transition-all duration-300 ease-out ${accountMenuOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0 mt-0"
                   }`}
               >
-                <div className="overflow-hidden rounded-2xl bg-white/10 border border-white/10">
+                <div className="overflow-hidden rounded-xl bg-white/5 border border-white/10">
                   <button
                     onClick={() => handleNavClick("/profile")}
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/10 transition text-left"
@@ -260,7 +259,7 @@ function Sidebar({ isOpen = true, toggleSidebar }) {
 
               <button
                 onClick={handleLogout}
-                className="mt-3 w-full rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold py-3 transition active:scale-[0.99] flex items-center justify-center gap-2"
+                className="mt-3 w-full rounded-lg border border-rose-400/40 text-rose-300 hover:bg-rose-500/10 font-semibold py-3 transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut size={16} />
                 Logout

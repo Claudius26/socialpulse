@@ -120,7 +120,7 @@ export default function RefundRequestModal({ item, token, issueType = "", onClos
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between">
@@ -128,7 +128,7 @@ export default function RefundRequestModal({ item, token, issueType = "", onClos
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Request a refund</h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 font-mono">{item.phone_number}</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <button onClick={onClose} aria-label="Close" className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
             <X size={20} />
           </button>
         </div>
@@ -160,7 +160,7 @@ export default function RefundRequestModal({ item, token, issueType = "", onClos
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="w-full rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 py-6 flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 transition"
+                className="w-full rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 py-6 flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 transition"
               >
                 <UploadCloud size={26} />
                 <span className="text-sm font-medium">Click to add screenshots or a short video</span>
@@ -212,14 +212,14 @@ export default function RefundRequestModal({ item, token, issueType = "", onClos
                 </div>
               )}
 
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 {uploadedImages.length}/{MAX_IMAGES} images uploaded
                 {videos.length ? ` · 1 video` : ""}
                 {uploadedImages.length < MIN_IMAGES ? ` — at least ${MIN_IMAGES} images required` : ""}
               </p>
             </div>
 
-            {formError && <p className="mt-3 text-sm text-rose-600">{formError}</p>}
+            {formError && <p className="mt-3 text-sm text-rose-600 dark:text-rose-400">{formError}</p>}
 
             <div className="mt-5 flex justify-end gap-3">
               <button type="button" onClick={onClose} className="btn btn-md btn-ghost">Cancel</button>

@@ -108,7 +108,7 @@ export default function ReportIssue() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="container-app max-w-3xl py-8 md:py-12">
         <div className="flex items-center gap-3 mb-6">
-          <span className="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 text-white shadow">
+          <span className="grid place-items-center w-11 h-11 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
             <LifeBuoy size={22} />
           </span>
           <div>
@@ -135,16 +135,16 @@ export default function ReportIssue() {
             <button
               key={it.id}
               onClick={() => pickIssue(it.id)}
-              className="group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 hover:shadow-md transition flex items-start gap-3"
+              className="group text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-700 hover:shadow-md transition flex items-start gap-3"
             >
-              <span className="grid place-items-center w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 shrink-0">
+              <span className="grid place-items-center w-10 h-10 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 shrink-0">
                 <it.icon size={20} />
               </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-slate-900 dark:text-white">{it.label}</span>
                 <span className="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">{it.blurb}</span>
               </span>
-              <ChevronRight size={18} className="ml-auto text-slate-300 group-hover:text-brand-500 shrink-0 mt-1" />
+              <ChevronRight size={18} className="ml-auto text-slate-300 dark:text-slate-600 group-hover:text-brand-600 dark:group-hover:text-brand-400 shrink-0 mt-1" />
             </button>
           ))}
         </div>
@@ -158,16 +158,16 @@ export default function ReportIssue() {
     const last = stepIdx === issue.steps.length - 1;
     return (
       <Shell>
-        <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 mb-4">
+        <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 mb-4">
           <ArrowLeft size={16} /> All issues
         </button>
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">
+        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-400">
             {issue.label}
           </p>
           <div className="mt-3 flex items-center gap-2">
             {issue.steps.map((_, i) => (
-              <span key={i} className={`h-1.5 rounded-full flex-1 ${i <= stepIdx ? "bg-brand-500" : "bg-slate-200 dark:bg-slate-700"}`} />
+              <span key={i} className={`h-1.5 rounded-full flex-1 ${i <= stepIdx ? "bg-brand-600 dark:bg-brand-500" : "bg-slate-200 dark:bg-slate-700"}`} />
             ))}
           </div>
           <h2 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">
@@ -192,9 +192,9 @@ export default function ReportIssue() {
   if (stage === "resolved") {
     return (
       <Shell>
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
-          <CheckCircle2 size={52} className="mx-auto text-emerald-500" />
-          <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">Glad that helped! 🎉</h2>
+        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+          <CheckCircle2 size={52} className="mx-auto text-emerald-600 dark:text-emerald-400" />
+          <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">Glad that helped!</h2>
           <p className="mt-1 text-slate-500 dark:text-slate-400">Thanks for using SocialPulse.</p>
           <div className="mt-6 flex justify-center gap-3">
             <button onClick={reset} className="btn btn-md btn-ghost">Report another issue</button>
@@ -211,11 +211,11 @@ export default function ReportIssue() {
     if (!issue.refundable) {
       return (
         <Shell>
-          <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 mb-4">
+          <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 mb-4">
             <ArrowLeft size={16} /> All issues
           </button>
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
-            <MessageCircle size={48} className="mx-auto text-brand-500" />
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <MessageCircle size={48} className="mx-auto text-brand-600 dark:text-brand-400" />
             <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">{issue.unresolvedTitle}</h2>
             <p className="mt-2 text-slate-500 dark:text-slate-400 max-w-md mx-auto">{issue.unresolvedBody}</p>
             <button onClick={openContact} className="btn btn-md btn-primary mt-6">
@@ -230,8 +230,8 @@ export default function ReportIssue() {
     if (submittedStatus) {
       return (
         <Shell>
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
-            <ShieldCheck size={52} className="mx-auto text-emerald-500" />
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <ShieldCheck size={52} className="mx-auto text-emerald-600 dark:text-emerald-400" />
             <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">Your report is with our team</h2>
             <p className="mt-2 text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               The super admin reviews refund requests and credits your wallet if approved. You can track the status in your Rental History.
@@ -248,10 +248,10 @@ export default function ReportIssue() {
     // Refundable → pick the affected number, then open the proof form.
     return (
       <Shell>
-        <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 mb-4">
+        <button onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 mb-4">
           <ArrowLeft size={16} /> All issues
         </button>
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">{issue.unresolvedTitle}</h2>
           <p className="mt-1 text-slate-500 dark:text-slate-400 text-sm">{issue.unresolvedBody}</p>
 
@@ -260,7 +260,7 @@ export default function ReportIssue() {
           </p>
 
           {loadingNums ? (
-            <div className="mt-4 flex items-center gap-2 text-slate-400 text-sm">
+            <div className="mt-4 flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
               <Loader2 size={16} className="animate-spin" /> Loading your numbers…
             </div>
           ) : numbers && numbers.length ? (
@@ -293,7 +293,7 @@ export default function ReportIssue() {
           ) : (
             <div className="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-sm text-slate-500 dark:text-slate-400">
               We couldn't find a charged number that's eligible for a refund request. If you think this is a mistake,{" "}
-              <button onClick={openContact} className="text-brand-600 dark:text-brand-400 font-medium underline underline-offset-2">
+              <button onClick={openContact} className="text-brand-700 dark:text-brand-400 font-medium underline underline-offset-2">
                 chat with support
               </button>.
             </div>

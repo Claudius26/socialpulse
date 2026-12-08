@@ -34,8 +34,7 @@ function Navbar({ isLanding = false }) {
 
   const toggleHistory = () => setHistoryOpen((v) => !v);
 
-  // Initialize directly from the saved preference so remounting the navbar
-  // never transiently writes the wrong theme to localStorage.
+
   const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
@@ -94,15 +93,13 @@ function Navbar({ isLanding = false }) {
   }, []);
 
   const logoBoxClassName = useMemo(() => {
-    return `rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white font-bold shadow-md transition-all duration-300 ${
-      scrolled ? "w-9 h-9" : "w-10 h-10"
-    }`;
+    return `rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold shadow-md transition-all duration-300 ${scrolled ? "w-9 h-9" : "w-10 h-10"
+      }`;
   }, [scrolled]);
 
   const brandTextClassName = useMemo(() => {
-    return `font-bold text-slate-900 dark:text-white transition-all duration-300 ${
-      scrolled ? "text-base" : "text-lg"
-    }`;
+    return `font-bold text-slate-900 dark:text-white transition-all duration-300 ${scrolled ? "text-base" : "text-lg"
+      }`;
   }, [scrolled]);
 
   return (
@@ -119,57 +116,57 @@ function Navbar({ isLanding = false }) {
             <div className="hidden md:flex items-center gap-3 lg:gap-4 ml-2">
               {user && (
                 <>
-                  <Link to="/dashboard" className="hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/dashboard" className="hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Dashboard
                   </Link>
 
-                  <Link to="/deposits" className="hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/deposits" className="hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Fund Wallet
                   </Link>
 
                   <Link
                     to="/usa_numbers"
-                    className="px-3 py-1.5 rounded-full bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-md hover:opacity-95 transition text-sm lg:text-[13px]"
+                    className="px-3 py-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-colors text-sm lg:text-[13px]"
                   >
                     USA Numbers
                   </Link>
 
-                  <Link to="/virtual_numbers" className="hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/virtual_numbers" className="hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     GET All Countries Numbers
                   </Link>
 
-                  <Link to="/boost" className="hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/boost" className="hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Boost Social Media
                   </Link>
 
                   <div className="relative" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
                     <button
                       onClick={toggleHistory}
-                      className="flex items-center hover:text-brand-600 transition text-sm lg:text-[13px]"
+                      className="flex items-center hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]"
                     >
                       History{" "}
                       <ChevronDown size={16} className={`ml-1 transition ${historyOpen ? "rotate-180" : ""}`} />
                     </button>
 
                     {historyOpen && (
-                      <div className="absolute top-full mt-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-xl shadow-xl py-2 w-52 border border-gray-100 dark:border-gray-700">
+                      <div className="absolute top-full mt-3 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 rounded-xl shadow-lg py-2 w-52 border border-slate-200 dark:border-slate-800">
                         <Link
                           to="/transactions"
-                          className="block px-4 py-2 hover:bg-blue-50 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                           onClick={() => setHistoryOpen(false)}
                         >
                           Transaction History
                         </Link>
                         <Link
                           to="/boost_history"
-                          className="block px-4 py-2 hover:bg-blue-50 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                           onClick={() => setHistoryOpen(false)}
                         >
                           Boost History
                         </Link>
                         <Link
                           to="/number_history"
-                          className="block px-4 py-2 hover:bg-blue-50 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                           onClick={() => setHistoryOpen(false)}
                         >
                           Number History
@@ -178,7 +175,7 @@ function Navbar({ isLanding = false }) {
                     )}
                   </div>
 
-                  <Link to="/faq" className="hover:text-blue-400 transition text-sm lg:text-[12px]">
+                  <Link to="/faq" className="hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     FAQs
                   </Link>
                 </>
@@ -186,22 +183,22 @@ function Navbar({ isLanding = false }) {
 
               {!user && (
                 <>
-                  <Link to="/#home" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/#home" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Home
                   </Link>
-                  <Link to="/#services" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/#services" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Services
                   </Link>
-                  <Link to="/#about" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/#about" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     About Us
                   </Link>
-                  <Link to="/#contact" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/#contact" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     Contact Us
                   </Link>
-                  <Link to="/#how-to-use" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/#how-to-use" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     How to use
                   </Link>
-                  <Link to="/faq" className="text-gray-700 dark:text-gray-100 hover:text-brand-600 transition text-sm lg:text-[13px]">
+                  <Link to="/faq" className="text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 transition text-sm lg:text-[13px]">
                     FAQ
                   </Link>
                 </>
@@ -212,7 +209,7 @@ function Navbar({ isLanding = false }) {
           <div className="flex items-center space-x-3">
             <button
               onClick={toggleTheme}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-700 dark:text-yellow-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               aria-label="Toggle theme"
               type="button"
             >
@@ -221,12 +218,11 @@ function Navbar({ isLanding = false }) {
 
             {user?.wallet && (
               <div
-                className={`hidden md:flex items-center gap-1 bg-white dark:bg-gray-900 px-5 rounded-full border border-gray-100 dark:border-gray-800 transition-all duration-300 ${
-                  scrolled ? "py-1" : "py-1.5"
-                }`}
+                className={`hidden md:flex items-center gap-1 bg-slate-50 dark:bg-slate-800 px-4 rounded-lg border border-slate-200 dark:border-slate-700 transition-all duration-300 ${scrolled ? "py-1" : "py-1.5"
+                  }`}
               >
-                <span className="text-[11px] text-gray-500">Balance</span>
-                <span className="font-semibold text-[12px] text-gray-900 dark:text-gray-100">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">Balance</span>
+                <span className="font-semibold text-[12px] text-slate-900 dark:text-slate-100">
                   {user.wallet.currency} {availableBalance(user.wallet).toFixed(2)}
                 </span>
               </div>
@@ -243,43 +239,43 @@ function Navbar({ isLanding = false }) {
                 </button>
 
                 {accountOpen && (
-                  <div className="absolute right-0 mt-3 w-64 bg-white dark:bg-gray-800 shadow-xl rounded-2xl py-2 z-20 border border-gray-100 dark:border-gray-700 overflow-hidden">
-                    <div className="px-4 py-3 border-b dark:border-gray-700">
-                      <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{user.full_name}</p>
-                      <p className="text-xs text-gray-500">{user.email}</p>
+                  <div className="absolute right-0 mt-3 w-64 bg-white dark:bg-slate-900 shadow-lg rounded-xl py-2 z-20 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{user.full_name}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
                     </div>
 
                     <Link
                       to="/profile"
-                      className="block px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                       onClick={closeAccountDropdown}
                     >
                       Profile
                     </Link>
                     <Link
                       to="/developer"
-                      className="block px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                       onClick={closeAccountDropdown}
                     >
                       Developer API
                     </Link>
                     <Link
                       to="/change-password"
-                      className="block px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                       onClick={closeAccountDropdown}
                     >
                       Change Password
                     </Link>
                     <Link
                       to="/report-issue"
-                      className="block px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                       onClick={closeAccountDropdown}
                     >
                       Report an Issue
                     </Link>
                     <Link
                       to="/support"
-                      className="block px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                       onClick={closeAccountDropdown}
                     >
                       Contact Support
@@ -287,7 +283,7 @@ function Navbar({ isLanding = false }) {
 
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 hover:bg-red-50 dark:hover:bg-red-700 text-red-600"
+                      className="w-full text-left px-4 py-2 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400"
                       type="button"
                     >
                       Logout
@@ -309,7 +305,7 @@ function Navbar({ isLanding = false }) {
             )}
 
             <button
-              className="md:hidden p-2 rounded-xl text-gray-700 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition active:scale-95"
+              className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               onClick={toggleSidebar}
               aria-label={sidebarOpen ? "Close menu" : "Open menu"}
               type="button"

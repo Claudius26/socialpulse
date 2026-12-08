@@ -217,7 +217,7 @@ function Profile() {
         </div>
 
         {user?.is_blocked && (
-          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-800 dark:text-amber-300">
+          <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-800 dark:text-amber-300">
             <Ban size={20} className="shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold">Your account is blocked</p>
@@ -231,7 +231,7 @@ function Profile() {
         )}
 
         {isDeactivated && (
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/60 p-4 text-slate-800 dark:text-slate-200">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/60 p-4 text-slate-800 dark:text-slate-200">
             <UserX size={20} className="shrink-0" />
             <div className="flex-1">
               <p className="font-semibold">Your account is deactivated</p>
@@ -252,34 +252,32 @@ function Profile() {
 
         <div className="card overflow-hidden flex flex-col md:grid md:grid-cols-3">
           {/* Brand sidebar */}
-          <div className="relative p-6 md:col-span-1 bg-gradient-to-b from-brand-600 to-violet-600 text-white flex flex-col items-center gap-4 sm:gap-6 overflow-hidden">
-            <div className="absolute -top-16 -right-16 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
-
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 ring-2 ring-white/20 flex items-center justify-center text-2xl sm:text-3xl font-bold shadow-md">
+          <div className="p-6 md:col-span-1 bg-slate-50 dark:bg-slate-900 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 flex flex-col items-center gap-4 sm:gap-6">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-100 flex items-center justify-center text-2xl sm:text-3xl font-semibold">
               {(user?.full_name || "U").charAt(0)}
             </div>
-            <h3 className="relative text-base sm:text-lg font-semibold text-center">
+            <h3 className="text-base sm:text-lg font-semibold text-center text-slate-900 dark:text-slate-50">
               {user?.full_name || "User"}
             </h3>
-            <p className="relative text-xs sm:text-sm text-brand-100/90 break-all text-center">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 break-all text-center">
               {user?.email}
             </p>
-            <div className="relative mt-2 w-full flex flex-col gap-2 sm:gap-3">
+            <div className="mt-2 w-full flex flex-col gap-2 sm:gap-3">
               <button
                 onClick={() => setIsEditing(true)}
-                className="btn btn-md w-full bg-white text-brand-700 hover:bg-brand-50"
+                className="btn btn-md btn-primary w-full"
               >
                 <Pencil size={16} /> Edit Profile
               </button>
               <a
                 href="/change-password"
-                className="btn btn-md w-full bg-white/15 text-white hover:bg-white/25 border border-white/20"
+                className="btn btn-md btn-outline w-full bg-white dark:bg-slate-900"
               >
                 <KeyRound size={16} /> Change Password
               </a>
               <a
                 href="/support"
-                className="btn btn-md w-full bg-white/15 text-white hover:bg-white/25 border border-white/20"
+                className="btn btn-md btn-outline w-full bg-white dark:bg-slate-900"
               >
                 <LifeBuoy size={16} /> Contact Support
               </a>
@@ -304,7 +302,7 @@ function Profile() {
                   <button
                     disabled={saving}
                     onClick={handleSave}
-                    className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-500"
+                    className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-700"
                   >
                     {saving ? "Saving..." : "Save"}
                   </button>
@@ -333,7 +331,7 @@ function Profile() {
                     className="input"
                   />
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
                     {formData.full_name}
                   </div>
                 )}
@@ -351,11 +349,11 @@ function Profile() {
                       placeholder="Choose a username"
                       className="input"
                     />
-                    <p className="mt-1 text-xs text-slate-400">Used to log in. Letters, numbers, and . _ - only.</p>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Used to log in. Letters, numbers, and . _ - only.</p>
                   </>
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 break-all">
-                    {formData.username || <span className="text-slate-400">Not set</span>}
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 break-all">
+                    {formData.username || <span className="text-slate-500 dark:text-slate-400">Not set</span>}
                   </div>
                 )}
               </div>
@@ -371,7 +369,7 @@ function Profile() {
                     className="input"
                   />
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 break-all">
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 break-all">
                     {formData.email}
                   </div>
                 )}
@@ -388,14 +386,14 @@ function Profile() {
                       className="input"
                     />
                   ) : (
-                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
+                    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
                       {formData.phone}
                     </div>
                   )
                 ) : !addingPhone ? (
                   <button
                     onClick={() => setAddingPhone(true)}
-                    className="inline-flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-medium text-sm hover:underline"
+                    className="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 font-medium text-sm hover:underline"
                   >
                     <Plus size={16} /> Add Number
                   </button>
@@ -411,7 +409,7 @@ function Profile() {
                     <button
                       disabled={saving}
                       onClick={handleAddPhone}
-                      className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-500 shrink-0"
+                      className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-700 shrink-0"
                     >
                       {saving ? "Saving..." : "Save"}
                     </button>
@@ -436,7 +434,7 @@ function Profile() {
                       ))}
                     </select>
                   ) : (
-                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
+                    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
                       {formData.country}
                     </div>
                   )
@@ -458,7 +456,7 @@ function Profile() {
                     <button
                       disabled={saving}
                       onClick={handleSave}
-                      className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-500 shrink-0"
+                      className="btn btn-sm bg-emerald-600 text-white hover:bg-emerald-700 shrink-0"
                     >
                       {saving ? "Saving..." : "Save"}
                     </button>
@@ -466,7 +464,7 @@ function Profile() {
                 ) : (
                   <button
                     onClick={() => setAddingCountry(true)}
-                    className="inline-flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-medium text-sm hover:underline"
+                    className="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 font-medium text-sm hover:underline"
                   >
                     <Plus size={16} /> Add Country
                   </button>
@@ -475,7 +473,7 @@ function Profile() {
 
               <div>
                 <label className="label">Member since</label>
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100">
                   {new Date(user?.date_joined || Date.now()).toLocaleDateString()}
                 </div>
               </div>
@@ -487,7 +485,7 @@ function Profile() {
         {/* Refer & Earn */}
         <div className="card mt-6 p-5 sm:p-7">
           <div className="flex items-start gap-3">
-            <span className="grid place-items-center w-11 h-11 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+            <span className="grid place-items-center w-11 h-11 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-400">
               <Gift size={22} />
             </span>
             <div className="min-w-0 flex-1">
@@ -496,15 +494,15 @@ function Profile() {
                 Share your code. When a friend signs up with it and verifies their email, you get a{" "}
                 <strong>one-time ₦500</strong> bonus (in your wallet currency).
                 {user?.referral_bonus_claimed && (
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium"> — bonus already claimed ✅</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-medium"> — bonus already claimed</span>
                 )}
               </p>
 
               {user?.referral_code ? (
                 <div className="mt-4 flex flex-col sm:flex-row gap-3">
-                  <div className="flex-1 flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5">
+                  <div className="flex-1 flex items-center justify-between rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-4 py-2.5">
                     <span className="font-mono font-bold tracking-wider text-slate-900 dark:text-white break-all">{user.referral_code}</span>
-                    <button type="button" onClick={() => copy(user.referral_code, "Code")} className="ml-3 text-brand-600 dark:text-brand-400 hover:opacity-80 shrink-0" title="Copy code">
+                    <button type="button" onClick={() => copy(user.referral_code, "Code")} className="ml-3 text-brand-700 dark:text-brand-400 hover:opacity-80 shrink-0" title="Copy code">
                       <Copy size={18} />
                     </button>
                   </div>
@@ -513,7 +511,7 @@ function Profile() {
                   </button>
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-slate-400">Your referral code will appear here shortly.</p>
+                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Your referral code will appear here shortly.</p>
               )}
             </div>
           </div>
@@ -522,7 +520,7 @@ function Profile() {
         {/* Rate us — optional website review, available any time */}
         <div className="card mt-6 p-5 sm:p-7">
           <div className="flex items-start gap-3">
-            <span className="grid place-items-center w-11 h-11 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-500">
+            <span className="grid place-items-center w-11 h-11 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400">
               <Star size={22} />
             </span>
             <div className="min-w-0 flex-1">
@@ -561,7 +559,7 @@ function Profile() {
                 </>
               ) : (
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  You'll be able to rate SocialPulse once you've used it a few times — thanks for being here! 💜
+                  You'll be able to rate SocialPulse once you've used it a few times — thanks for being here!
                 </p>
               )}
             </div>
@@ -632,7 +630,7 @@ function Profile() {
           onClick={closeDanger}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 p-5"
+            className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -665,7 +663,7 @@ function Profile() {
               placeholder="Your password"
             />
 
-            {dangerError && <p className="mt-2 text-sm text-rose-600">{dangerError}</p>}
+            {dangerError && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{dangerError}</p>}
 
             <div className="mt-5 flex gap-3 justify-end">
               <button

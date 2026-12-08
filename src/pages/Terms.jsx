@@ -153,8 +153,8 @@ export default function Terms() {
       footer={
         <p>
           By registering or using SocialPulse Global you confirm that you are 18 or older and agree to these Terms, our{" "}
-          <Link to="/privacy" className="text-brand-600 dark:text-brand-400 hover:underline">Privacy Policy</Link> and our{" "}
-          <Link to="/refund-policy" className="text-brand-600 dark:text-brand-400 hover:underline">Refund Policy</Link>.
+          <Link to="/privacy" className="text-brand-700 dark:text-brand-400 hover:underline">Privacy Policy</Link> and our{" "}
+          <Link to="/refund-policy" className="text-brand-700 dark:text-brand-400 hover:underline">Refund Policy</Link>.
         </p>
       }
     />

@@ -77,12 +77,12 @@ export default function ForgotPassword() {
         </p>
 
         {error && (
-          <div className="mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-sm">
+          <div className="mt-4 p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-sm">
             {error}
           </div>
         )}
         {info && (
-          <div className="mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm">
+          <div className="mt-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm">
             {info}
           </div>
         )}
@@ -132,7 +132,7 @@ export default function ForgotPassword() {
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Remembered it?{" "}
-          <Link to="/login" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+          <Link to="/login" className="font-semibold text-brand-700 dark:text-brand-400 hover:underline">
             Back to sign in
           </Link>
         </p>

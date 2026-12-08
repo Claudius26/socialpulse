@@ -88,9 +88,9 @@ export default function NumberHistory() {
   };
 
   const PILL = {
-    Pending: { cls: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400", Icon: AlertCircle, ic: "text-amber-500" },
-    Cancelled: { cls: "bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400", Icon: AlertCircle, ic: "text-rose-500" },
-    Completed: { cls: "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400", Icon: CheckCheck, ic: "text-sky-500" },
+    Pending: { cls: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400", Icon: AlertCircle, ic: "text-amber-600 dark:text-amber-400" },
+    Cancelled: { cls: "bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400", Icon: AlertCircle, ic: "text-rose-600 dark:text-rose-400" },
+    Completed: { cls: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400", Icon: CheckCheck, ic: "text-emerald-600 dark:text-emerald-400" },
   };
 
   return (
@@ -101,21 +101,21 @@ export default function NumberHistory() {
 
         {/* Summary cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-emerald-400 border border-slate-200 dark:border-slate-800 shadow-sm p-5 flex items-center justify-between">
+          <div className="card p-5 flex items-center justify-between">
             <div>
               <p className="text-slate-500 dark:text-slate-400 text-sm">Pending Rentals</p>
               <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{pending}</p>
             </div>
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600">
+            <span className="grid place-items-center w-11 h-11 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400">
               <CheckCircle2 size={22} />
             </span>
           </div>
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-violet-400 border border-slate-200 dark:border-slate-800 shadow-sm p-5 flex items-center justify-between">
+          <div className="card p-5 flex items-center justify-between">
             <div>
               <p className="text-slate-500 dark:text-slate-400 text-sm">Completed</p>
               <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{completed}</p>
             </div>
-            <span className="grid place-items-center w-12 h-12 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600">
+            <span className="grid place-items-center w-11 h-11 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">
               <CheckCheck size={22} />
             </span>
           </div>
@@ -124,15 +124,15 @@ export default function NumberHistory() {
         {loading ? (
           <TableSkeleton />
         ) : error ? (
-          <p className="text-rose-600">{error}</p>
+          <p className="text-rose-600 dark:text-rose-400">{error}</p>
         ) : history.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-500 dark:text-slate-400">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-500 dark:text-slate-400">
             No rentals yet. Purchased numbers will appear here.
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
             <table className="w-full text-sm whitespace-nowrap">
-              <thead className="bg-slate-800 text-white">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                 <tr className="text-left">
                   {["ID", "Phone Number", "Service", "Country", "Price", "Code", "Status", "Date", "Expires", "Actions"].map((h) => (
                     <th key={h} className="px-4 py-3 font-semibold uppercase text-xs tracking-wide">{h}</th>
@@ -147,16 +147,16 @@ export default function NumberHistory() {
                     <tr key={it.id} className="text-slate-800 dark:text-slate-200">
                       <td className="px-4 py-3">
                         <p className="font-medium text-slate-900 dark:text-white">{user?.username || user?.full_name}</p>
-                        <p className="text-xs text-slate-400">#{it.activation_id}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">#{it.activation_id}</p>
                       </td>
                       <td className="px-4 py-3 font-mono">{it.phone_number}</td>
                       <td className="px-4 py-3">
                         <p>{it.service}</p>
-                        <p className="text-xs text-amber-500">Short-Term</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Short-Term</p>
                       </td>
                       <td className="px-4 py-3">
                         <p>{it.country}</p>
-                        <p className="text-xs text-amber-500">Short-Term</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Short-Term</p>
                       </td>
                       <td className="px-4 py-3 font-semibold tabular-nums">{money(it.cost)}</td>
                       <td className="px-4 py-3">
@@ -166,7 +166,7 @@ export default function NumberHistory() {
                             <MessageSquare size={14} /> View SMS
                           </button>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 px-3 py-1.5 text-xs font-medium">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-3 py-1.5 text-xs font-medium">
                             <Hourglass size={13} /> Waiting...
                           </span>
                         )}
@@ -177,7 +177,7 @@ export default function NumberHistory() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{fmtDate(it.created_at)}</td>
-                      <td className="px-4 py-3 text-slate-400 text-xs">{fmtExpires(it.created_at)}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs">{fmtExpires(it.created_at)}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           <button
@@ -206,7 +206,7 @@ export default function NumberHistory() {
                             )
                           )}
                           <div className="flex items-center gap-1.5 opacity-50">
-                            <span className="text-xs text-slate-400">Auto-Renew:</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400">Auto-Renew:</span>
                             <span className="w-9 h-5 rounded-full bg-slate-200 dark:bg-slate-700 relative">
                               <span className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow" />
                             </span>
@@ -225,7 +225,7 @@ export default function NumberHistory() {
       {/* SMS modal */}
       {sms && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSms(null)}>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-slate-900 dark:text-white">SMS for {sms.phone_number}</h3>
               <button onClick={() => setSms(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={20} /></button>
@@ -235,7 +235,7 @@ export default function NumberHistory() {
                 {sms.messages.map((m) => (
                   <div key={m.id} className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2">
                     <p className="font-mono text-sm text-emerald-800 dark:text-emerald-300 break-all">{m.text}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{new Date(m.received_at).toLocaleString("en-GB")}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{new Date(m.received_at).toLocaleString("en-GB")}</p>
                   </div>
                 ))}
               </div>

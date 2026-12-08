@@ -21,9 +21,9 @@ function ThemeSwitch({ theme, onChange }) {
       onClick={() => onChange(light ? "dark" : "light")}
       className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
     >
-      <span className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 ${light ? "bg-amber-400" : "bg-slate-700"}`}>
+      <span className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 ${light ? "bg-brand-600" : "bg-slate-700"}`}>
         <span className={`absolute left-0.5 grid place-items-center h-6 w-6 rounded-full bg-white shadow transition-transform duration-300 ${light ? "translate-x-5" : "translate-x-0"}`}>
-          {light ? <Sun size={14} className="text-amber-500" /> : <Moon size={14} className="text-slate-700" />}
+          {light ? <Sun size={14} className="text-brand-600" /> : <Moon size={14} className="text-slate-700" />}
         </span>
       </span>
       <span className="w-9 text-left">{light ? "Light" : "Dark"}</span>
@@ -42,10 +42,10 @@ function BottomTabs({ onMore, moreOpen }) {
             <NavLink key={to} to={to} className="flex flex-col items-center justify-center">
               {({ isActive }) => (
                 <>
-                  <span className={`-mt-6 grid place-items-center w-12 h-12 rounded-2xl text-white shadow-lg bg-gradient-to-br from-brand-600 to-violet-600 ring-4 ring-white dark:ring-slate-900 ${isActive ? "scale-105" : ""} transition`}>
+                  <span className={`-mt-6 grid place-items-center w-12 h-12 rounded-xl text-white shadow-md bg-brand-600 ring-4 ring-white dark:ring-slate-900 ${isActive ? "bg-brand-700" : ""} transition-colors`}>
                     <Icon size={22} />
                   </span>
-                  <span className={`mt-0.5 text-[11px] font-medium ${isActive ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>{label}</span>
+                  <span className={`mt-0.5 text-[11px] font-medium ${isActive ? "text-brand-700 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>{label}</span>
                 </>
               )}
             </NavLink>
@@ -53,7 +53,7 @@ function BottomTabs({ onMore, moreOpen }) {
             <NavLink key={to} to={to}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition ${
-                  isActive && !moreOpen ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"
+                  isActive && !moreOpen ? "text-brand-700 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"
                 }`
               }>
               <Icon size={21} />
@@ -62,7 +62,7 @@ function BottomTabs({ onMore, moreOpen }) {
           );
         })}
         <button type="button" onClick={onMore}
-          className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition ${moreOpen ? "text-brand-600 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>
+          className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition ${moreOpen ? "text-brand-700 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>
           <span className="relative">
             <Menu size={21} />
             {unread > 0 && <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900" />}
