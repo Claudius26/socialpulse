@@ -61,11 +61,12 @@ export const GROUPS = [
   },
 ];
 
-// Mobile bottom tab bar: 4 destinations + "More" (opens the drawer).
+// Mobile bottom tab bar: 4 destinations + "More" (opens the drawer). Funding
+// lives on the dashboard's Fund button and in the sidebar/drawer.
 export const TABS = [
   { to: "/dashboard", label: "Home", icon: LayoutDashboard },
   { to: "/usa_numbers", label: "USA", icon: Phone },
-  { to: "/deposits", label: "Fund", icon: Wallet, center: true },
+  { to: "/virtual_numbers", label: "All Country Numbers", icon: Globe, center: true },
   { to: "/boost", label: "Boost", icon: TrendingUp },
 ];
 

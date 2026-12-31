@@ -46,7 +46,7 @@ function BottomTabs({ onMore, moreOpen }) {
                   <span className={`-mt-6 grid place-items-center w-12 h-12 rounded-xl text-white shadow-md bg-brand-600 ring-4 ring-white dark:ring-slate-900 ${isActive ? "bg-brand-700" : ""} transition-colors`}>
                     <Icon size={22} />
                   </span>
-                  <span className={`mt-0.5 text-[11px] font-medium ${isActive ? "text-brand-700 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>{label}</span>
+                  <span className={`mt-0.5 max-w-[5.5rem] text-center text-[10.5px] font-medium leading-tight ${isActive ? "text-brand-700 dark:text-brand-400" : "text-slate-500 dark:text-slate-400"}`}>{label}</span>
                 </>
               )}
             </NavLink>

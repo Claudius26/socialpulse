@@ -49,7 +49,7 @@ export default function SellingFast({ allowed }) {
           </h2>
         </div>
         <p className="text-right text-[11px] text-slate-500 dark:text-slate-400">
-          {live.length ? `Most bought · last ${data.days || 7} days` : "Popular picks"}
+          {live.length ? "What people are buying now" : "Popular picks"}
         </p>
       </div>
 
@@ -80,7 +80,6 @@ export default function SellingFast({ allowed }) {
                 </span>
                 <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
                   {country?.name || it.country}
-                  {it.sold ? ` · ${it.sold} sold` : ""}
                 </span>
               </span>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1.5 text-xs font-semibold text-white transition group-hover:bg-brand-700">
