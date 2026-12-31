@@ -61,7 +61,7 @@ export default function VirtualNumbers() {
   const [searching, setSearching] = useState(false);
   const [purchasingId, setPurchasingId] = useState("");
   const [pools, setPools] = useState([]);
-  // One supplier per server; Global Server 1 is the recommended one.
+  // Global Server 1 is the recommended one.
   const [selectedServer, setSelectedServer] = useState("global_1");
   // Which steps are open for editing (a step collapses once chosen).
   const [editCountry, setEditCountry] = useState(true);

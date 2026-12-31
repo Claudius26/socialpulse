@@ -3,8 +3,8 @@ import { Zap } from "lucide-react";
 
 const BASE = import.meta.env.VITE_BACKEND_BASE;
 
-/** Servers that can sell this country + app right now (each server is one
- *  supplier; ones switched off by an admin are not returned). Keeps `value`
+/** Servers that can sell this country + app right now (ones switched off by
+ *  an admin are not returned). Keeps `value`
  *  valid: when the chosen server isn't offered, it switches to the default. */
 export default function ServerPicker({ country, service, value, onChange }) {
   const [servers, setServers] = useState([]);
