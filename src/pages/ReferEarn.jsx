@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";
 import {
-  Gift, Copy, Share2, UserPlus, MailCheck, Wallet, Users, BadgeCheck, Clock, ArrowLeft,
+  Gift, Copy, Share2, UserPlus, CreditCard, Wallet, Users, BadgeCheck, Clock, ArrowLeft,
 } from "lucide-react";
 import { getUserAccess } from "../features/auth/token";
 import { PlatformIcon } from "../components/numbers/PlatformPicker";
@@ -13,7 +13,7 @@ const naira = (n) => `₦${Number(n || 0).toLocaleString()}`;
 const STEPS = [
   { icon: Share2, title: "Share your link", text: "Send your invite link or code to a friend." },
   { icon: UserPlus, title: "Friend signs up", text: "They create an account using your link or code." },
-  { icon: MailCheck, title: "They verify their email", text: "As soon as they confirm their email…" },
+  { icon: CreditCard, title: "They fund their wallet", text: "As soon as their first deposit goes through…" },
   { icon: Wallet, title: "You get ₦500", text: "₦500 goes straight into your wallet." },
 ];
 
@@ -77,7 +77,7 @@ export default function ReferEarn() {
               <p className="text-xs font-semibold uppercase tracking-wider text-brand-200">Refer &amp; Earn</p>
               <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Earn up to {naira(max)}</h1>
               <p className="mt-2 max-w-xl text-sm text-brand-100">
-                Invite a friend. When they sign up with your link and verify their email,{" "}
+                Invite a friend. When they sign up with your link and make their first deposit,{" "}
                 <strong className="text-white">{naira(max)}</strong> lands in your wallet.
               </p>
             </div>
@@ -177,7 +177,7 @@ export default function ReferEarn() {
         <section className="mt-5 grid grid-cols-3 gap-3">
           {[
             { label: "Friends joined", value: data?.joined ?? "–", icon: Users },
-            { label: "Verified", value: data?.verified ?? "–", icon: BadgeCheck },
+            { label: "Deposited", value: data?.deposited ?? "–", icon: BadgeCheck },
             { label: "Earned", value: data ? naira(earned) : "–", icon: Wallet },
           ].map((s) => (
             <div key={s.label} className="card p-3 sm:p-4">
@@ -230,13 +230,13 @@ export default function ReferEarn() {
                         Joined {f.joined_at ? new Date(f.joined_at).toLocaleDateString() : ""}
                       </p>
                     </div>
-                    {f.verified ? (
+                    {f.deposited ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
-                        <BadgeCheck size={12} /> Verified
+                        <BadgeCheck size={12} /> Deposited
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-950 dark:text-amber-400">
-                        <Clock size={12} /> Not verified yet
+                        <Clock size={12} /> No deposit yet
                       </span>
                     )}
                   </li>
@@ -247,8 +247,8 @@ export default function ReferEarn() {
         </section>
 
         <p className="mt-6 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          The {naira(max)} bonus is paid once per account, the first time a friend you invited verifies
-          their email. It is added to your wallet in your wallet currency and can be spent on any service.
+          The {naira(max)} bonus is paid once per account, the first time a friend you invited has a deposit
+          go through. Signing up alone does not count. It is added to your wallet in your wallet currency and can be spent on any service.
         </p>
       </div>
     </div>

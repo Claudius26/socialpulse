@@ -491,7 +491,7 @@ function Profile() {
             <div className="min-w-0 flex-1">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Refer &amp; Earn</h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Share your code. When a friend signs up with it and verifies their email, you get a{" "}
+                Share your code. When a friend signs up with it and makes their first deposit, you get a{" "}
                 <strong>one-time ₦500</strong> bonus (in your wallet currency).
                 {user?.referral_bonus_claimed && (
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium"> — bonus already claimed</span>

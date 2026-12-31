@@ -209,7 +209,7 @@ export default function Dashboard() {
             <span className="min-w-0 flex-1">
               <span className="block font-bold text-slate-900 dark:text-white">Refer &amp; earn up to ₦500</span>
               <span className="block text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-                Invite a friend. When they sign up and verify their email, ₦500 goes into your wallet.
+                Invite a friend. When they make their first deposit, ₦500 goes into your wallet.
               </span>
             </span>
             <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white sm:inline-flex">
