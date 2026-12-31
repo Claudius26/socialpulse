@@ -42,6 +42,7 @@ const ApiDocs = lazy(() => import("../../pages/ApiDocs"));
 const ReportIssue = lazy(() => import("../../pages/ReportIssue"));
 const Notifications = lazy(() => import("../../pages/Notifications"));
 const HowToUse = lazy(() => import("../../pages/HowToUse"));
+const ReferEarn = lazy(() => import("../../pages/ReferEarn"));
 
 const PageFallback = () => <PageSkeleton />;
 
@@ -66,6 +67,7 @@ const router = createBrowserRouter([
       { path: "/deposit/failed", element: s(<DepositFailed />) },
       { path: "/deposit/pending", element: s(<DepositPending />) },
       { path: "/profile", element: authed(<Profile />) },
+      { path: "/refer", element: authed(<ReferEarn />) },
       { path: "/change-password", element: authed(<ChangePassword />) },
       { path: "/explore_boost", element: authed(<ExploreBoosts />) },
       { path: "/support", element: s(<Support />) },

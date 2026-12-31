@@ -1,16 +1,17 @@
 import {
   LayoutDashboard, Wallet, Phone, Globe, TrendingUp, Wifi, RefreshCw, Code2,
   History, Receipt, BarChart3, Headphones, HelpCircle, LifeBuoy, UserCircle,
-  KeyRound, Layers, Clock, User, Bell, PlayCircle,
+  KeyRound, Layers, Clock, User, Bell, PlayCircle, Gift,
 } from "lucide-react";
 
-// The 5 major pages: always visible in the sidebar (desktop) and drawer.
+// The major pages: always visible in the sidebar (desktop) and drawer.
 export const PRIMARY = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/deposits", label: "Fund Wallet", icon: Wallet },
   { to: "/usa_numbers", label: "USA Numbers", icon: Phone, highlight: true },
   { to: "/virtual_numbers", label: "All Countries Numbers", icon: Globe },
   { to: "/boost", label: "Boost Social Media", icon: TrendingUp },
+  { to: "/refer", label: "Refer & Earn ₦500", icon: Gift },
 ];
 
 // Everything else, grouped. A group opens when clicked (and starts open when

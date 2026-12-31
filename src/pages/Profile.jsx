@@ -7,7 +7,7 @@ import {
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import countryList from "react-select-country-list";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Plus, KeyRound, LifeBuoy, Pencil, Gift, Copy, Ban, AlertTriangle, UserX, CircleCheck, Star } from "lucide-react";
 import { fetchUserProfile } from "../features/auth/authSlice";
 import StarRating from "../components/StarRating";
@@ -513,6 +513,9 @@ function Profile() {
               ) : (
                 <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Your referral code will appear here shortly.</p>
               )}
+              <Link to="/refer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400">
+                See your friends &amp; earnings →
+              </Link>
             </div>
           </div>
         </div>
