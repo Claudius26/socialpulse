@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { getUserAccess } from "../features/auth/token";
 import { useDispatch } from "react-redux";
+import { useSearchParams } from "react-router";
+import { Flag } from "../components/numbers/CountryPicker";
 import { toast } from "react-toastify";
 import {
   Wifi, Globe, Clock, Loader2, QrCode, Copy, X, Inbox, ShieldCheck, CheckCircle2, Plus,
@@ -37,7 +39,12 @@ export default function Esim() {
   const token = getUserAccess();
   const authHeaders = { Authorization: `Bearer ${token}` };
 
-  const [country, setCountry] = useState("US");
+  // /esim?country=GB (from the dashboard's eSIM section) opens that country.
+  const [params] = useSearchParams();
+  const [country, setCountry] = useState(() => {
+    const c = (params.get("country") || "").toUpperCase();
+    return COUNTRIES.some(([iso]) => iso === c) ? c : "US";
+  });
   const [plans, setPlans] = useState([]);
   const [currency, setCurrency] = useState("NGN");
   const [loading, setLoading] = useState(true);
@@ -189,7 +196,7 @@ export default function Esim() {
               {plans.map((p) => (
                 <div key={p.package_code} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col">
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl leading-none">{flag(country)}</span>
+                    <Flag code={country} className="h-7 w-10" />
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">{(p.location || "").split(",").slice(0, 3).join(" · ")}</span>
                   </div>
                   <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-1.5">

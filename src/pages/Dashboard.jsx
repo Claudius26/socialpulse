@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import DiscoverRows from "../components/dashboard/DiscoverRows";
 import SellingFast from "../components/dashboard/SellingFast";
+import EsimShowcase from "../components/dashboard/EsimShowcase";
 import RecentHistory from "../components/dashboard/RecentHistory";
 import { useNumberCatalog } from "../components/numbers/catalog";
 
@@ -192,6 +193,9 @@ export default function Dashboard() {
 
         {/* ---- Apps + countries, slowly moving ---- */}
         <DiscoverRows allowed={allowed} />
+
+        {/* ---- eSIM: what it is + popular destinations with prices ---- */}
+        <EsimShowcase />
 
         {/* ---- What people are buying most ---- */}
         <SellingFast allowed={allowed} />
