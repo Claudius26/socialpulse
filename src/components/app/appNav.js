@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Wallet, Phone, Globe, TrendingUp, Wifi, RefreshCw, Code2,
   History, Receipt, BarChart3, Headphones, HelpCircle, LifeBuoy, UserCircle,
-  KeyRound, Layers, Clock, User, Bell,
+  KeyRound, Layers, Clock, User, Bell, PlayCircle,
 } from "lucide-react";
 
 // The 5 major pages: always visible in the sidebar (desktop) and drawer.
@@ -42,6 +42,7 @@ export const GROUPS = [
     label: "Help",
     icon: HelpCircle,
     items: [
+      { to: "/how-to-use", label: "How to use (videos)", icon: PlayCircle },
       { to: "/support", label: "Support Chat", icon: Headphones },
       { to: "/faq", label: "FAQs", icon: HelpCircle },
       { to: "/report-issue", label: "Report an Issue", icon: LifeBuoy },

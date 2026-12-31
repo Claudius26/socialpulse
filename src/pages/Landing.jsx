@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Logo from "../components/Logo";
 import HeroVisual from "../components/HeroVisual";
+import CoverageShowcase from "../components/numbers/CoverageShowcase";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 26 },
@@ -332,6 +333,9 @@ function Landing() {
           </div>
         </div>
       </section>
+
+      {/* ====================== COUNTRIES & APPS ====================== */}
+      <CoverageShowcase signedIn={!!user} />
 
       {/* ============================ WHY US ============================ */}
       <section id="about" className="section bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">

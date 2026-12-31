@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import {
   Globe,
   Smartphone,
-  MessageSquare,
   MailCheck,
   XCircle,
   Search,
@@ -17,126 +16,37 @@ import { useDispatch } from "react-redux";
 
 import COUNTRIES from "../data/countries";
 import PLATFORMS from "../data/platforms";
-import { filterByAlphabet } from "../utils/filterByAlphabet";
+import CountryPicker, { Flag } from "../components/numbers/CountryPicker";
+import PlatformPicker, { PlatformIcon } from "../components/numbers/PlatformPicker";
+import ServerPicker from "../components/numbers/ServerPicker";
+import { useNumberCatalog } from "../components/numbers/catalog";
 import { fetchUserProfile } from "../features/auth/authSlice";
 
-/* -----------------------------
-   Inline SearchableSelect (Option 2)
-   - Search input appears INSIDE dropdown when opened
-   - Uses your existing styling style (p-3 border rounded-lg, focus ring)
--------------------------------- */
-function SearchableSelect({
-  value,
-  onChange,
-  options = [],
-  placeholder = "-- Choose --",
-  getLabel = (opt) => opt?.label ?? "",
-  getValue = (opt) => opt?.value ?? "",
-  queryPlaceholder = "Search (A-Z)...",
-  disabled = false,
-}) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const wrapRef = useRef(null);
-
-  // close dropdown when clicking outside
-  useEffect(() => {
-    const onDown = (e) => {
-      if (!wrapRef.current?.contains(e.target)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, []);
-
-  // close on Escape
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  // reset query whenever dropdown opens
-  useEffect(() => {
-    if (open) setQuery("");
-  }, [open]);
-
-  const selectedLabel = useMemo(() => {
-    const found = options.find((o) => String(getValue(o)) === String(value));
-    return found ? getLabel(found) : "";
-  }, [options, value, getLabel, getValue]);
-
-  const filteredOptions = useMemo(() => {
-    return filterByAlphabet(options, query, (o) => getLabel(o));
-  }, [options, query, getLabel]);
-
-  const pick = (opt) => {
-    onChange(String(getValue(opt)));
-    setOpen(false);
-  };
-
+/* One numbered step of the buy flow. Once done it collapses to a summary
+   row with a "Change" link, so the page stays short on phones. */
+function Step({ n, title, done, summary, onEdit, children }) {
   return (
-    <div ref={wrapRef} className="relative w-full">
-      {/* Trigger (styled like your select) */}
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() => setOpen((s) => !s)}
-        className={`input text-left ${
-          disabled ? "cursor-not-allowed opacity-60" : ""
-        }`}
-      >
-        <span className={selectedLabel ? "text-slate-900 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}>
-          {selectedLabel || placeholder}
+    <div className="card p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <span
+          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+            done ? "bg-emerald-600 text-white" : "bg-brand-600 text-white"
+          }`}
+        >
+          {done ? <Check className="h-4 w-4" /> : n}
         </span>
-      </button>
-
-      {/* Dropdown */}
-      {open && !disabled && (
-        <div className="absolute z-50 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden">
-          {/* Search input INSIDE dropdown */}
-          <div className="p-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <div className="flex items-center gap-2 input px-3 py-2">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={queryPlaceholder}
-                className="w-full outline-none text-sm sm:text-base bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
-              />
-            </div>
-          </div>
-
-          {/* Options list */}
-          <div className="max-h-56 overflow-auto">
-            {filteredOptions.length === 0 ? (
-              <div className="p-3 text-sm text-slate-500 dark:text-slate-400">No results.</div>
-            ) : (
-              filteredOptions.map((opt) => {
-                const optVal = String(getValue(opt));
-                const active = String(value) === optVal;
-
-                return (
-                  <button
-                    type="button"
-                    key={optVal}
-                    onClick={() => pick(opt)}
-                    className={`w-full text-left px-4 py-3 text-sm sm:text-base hover:bg-brand-50 dark:hover:bg-slate-800 transition ${
-                      active
-                        ? "bg-brand-50 dark:bg-slate-800 font-semibold text-brand-700 dark:text-brand-300"
-                        : "text-slate-700 dark:text-slate-300"
-                    }`}
-                  >
-                    {getLabel(opt)}
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </div>
-      )}
+        <h2 className="font-bold text-slate-900 dark:text-white">{title}</h2>
+        {done && onEdit && (
+          <button
+            type="button"
+            onClick={onEdit}
+            className="ml-auto text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300"
+          >
+            Change
+          </button>
+        )}
+      </div>
+      {done && summary ? <div className="mt-3">{summary}</div> : <div className="mt-4">{children}</div>}
     </div>
   );
 }
@@ -151,9 +61,12 @@ export default function VirtualNumbers() {
   const [searching, setSearching] = useState(false);
   const [purchasingId, setPurchasingId] = useState("");
   const [pools, setPools] = useState([]);
-  // Server tier: Global 1 (100% incl. WhatsApp) vs Global 2 (cheaper, 50% WhatsApp).
-  const [servers, setServers] = useState([]);
+  // One supplier per server; Global Server 1 is the recommended one.
   const [selectedServer, setSelectedServer] = useState("global_1");
+  // Which steps are open for editing (a step collapses once chosen).
+  const [editCountry, setEditCountry] = useState(true);
+  const [editService, setEditService] = useState(true);
+  const allowed = useNumberCatalog();
 
   const [message, setMessage] = useState("");
 
@@ -223,15 +136,17 @@ export default function VirtualNumbers() {
     return found?.name || selectedService;
   }, [services, selectedService]);
 
-  // Load the server tiers with their advertised rates for the chosen service, so
-  // the picker can show "WhatsApp 50%" on Global 2 vs 100% on Global 1.
-  useEffect(() => {
-    const svc = selectedService ? `?service=${encodeURIComponent(selectedService)}` : "";
-    fetch(`${import.meta.env.VITE_BACKEND_BASE}/api/virtualnumbers/servers/${svc}`)
-      .then((r) => r.json())
-      .then((d) => setServers(Array.isArray(d?.servers) ? d.servers : []))
-      .catch(() => setServers([]));
-  }, [selectedService]);
+  const pickCountry = (code) => {
+    setSelectedCountry(code);
+    setEditCountry(false);
+    setPools([]);
+  };
+  const pickService = (id) => {
+    setSelectedService(id);
+    setEditService(false);
+    setPools([]);
+  };
+  const selectedPlatform = services.find((p) => p.id === selectedService);
 
   const handleSearch = async () => {
     if (!selectedCountry || !selectedService) {
@@ -507,98 +422,79 @@ export default function VirtualNumbers() {
             </Link>
           </div>
 
-          {/* Selection form */}
-          <div className="card p-5 sm:p-6">
-            <p className="text-slate-600 dark:text-slate-300 mb-6 text-sm sm:text-base">
-              Select your country and platform, search pools, then purchase a number
-              to receive SMS codes.
-            </p>
+          {/* Buy flow: country -> app -> server -> search */}
+          <div className="space-y-4">
+            <Step
+              n={1}
+              title="Choose a country"
+              done={!!selectedCountry && !editCountry}
+              onEdit={() => setEditCountry(true)}
+              summary={
+                <div className="flex items-center gap-3">
+                  <Flag code={selectedCountry} className="h-6 w-9" />
+                  <span className="font-semibold text-slate-900 dark:text-white">{selectedCountryName}</span>
+                </div>
+              }
+            >
+              <CountryPicker
+                countries={countries}
+                value={selectedCountry}
+                onChange={pickCountry}
+                allowed={allowed.countries}
+              />
+            </Step>
 
-            <div className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="label flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                    Select Country
-                  </label>
+            <Step
+              n={2}
+              title="Choose the app or website"
+              done={!!selectedService && !editService}
+              onEdit={() => setEditService(true)}
+              summary={
+                <div className="flex items-center gap-3">
+                  <PlatformIcon platform={selectedPlatform} />
+                  <span className="font-semibold text-slate-900 dark:text-white">{selectedServiceName}</span>
+                </div>
+              }
+            >
+              <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">
+                Where will you use the number to receive your code?
+              </p>
+              <PlatformPicker
+                platforms={services}
+                value={selectedService}
+                onChange={pickService}
+                allowed={allowed.platforms}
+              />
+            </Step>
 
-                  <SearchableSelect
-                    value={selectedCountry}
-                    onChange={setSelectedCountry}
-                    options={countries}
-                    placeholder="-- Choose Country --"
-                    queryPlaceholder="Search country (A-Z)..."
-                    getLabel={(c) => c.name}
-                    getValue={(c) => c.code}
+            <Step n={3} title="Pick a server and search" done={false}>
+              {selectedCountry && selectedService ? (
+                <>
+                  <ServerPicker
+                    country={selectedCountry}
+                    service={selectedService}
+                    value={selectedServer}
+                    onChange={(k) => {
+                      setSelectedServer(k);
+                      setPools([]);
+                    }}
                   />
-                </div>
-
-                <div>
-                  <label className="label flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                    Select Platform
-                  </label>
-
-                  <SearchableSelect
-                    value={selectedService}
-                    onChange={setSelectedService}
-                    options={services}
-                    placeholder="-- Choose Platform --"
-                    queryPlaceholder="Search platform (A-Z)..."
-                    getLabel={(s) => s.name}
-                    getValue={(s) => s.id}
-                  />
-                </div>
-              </div>
-
-              {/* Server tier picker — Global 1 vs Global 2, with the WhatsApp
-                  reliability difference shown up front. */}
-              {servers.length > 0 && (
-                <div className="mb-4">
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Choose a server</p>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {servers.map((sv) => {
-                      const active = selectedServer === sv.key;
-                      return (
-                        <button
-                          key={sv.key}
-                          type="button"
-                          onClick={() => setSelectedServer(sv.key)}
-                          className={`text-left rounded-lg border p-3 transition ${
-                            active
-                              ? "border-brand-500 ring-2 ring-brand-500/30 bg-brand-50 dark:bg-brand-950/30"
-                              : "border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-800"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-slate-900 dark:text-white">{sv.name}</span>
-                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                              {sv.success_rate}%
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{sv.tagline}</p>
-                          {sv.whatsapp_success_rate !== sv.default_success_rate && (
-                            <p className="text-[11px] mt-1 text-amber-600 dark:text-amber-400 font-medium">
-                              WhatsApp delivery ~{sv.whatsapp_success_rate}%
-                            </p>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  <motion.button
+                    whileTap={{ scale: 0.97 }}
+                    onClick={handleSearch}
+                    disabled={searching || !selectedServer}
+                    className="btn btn-lg btn-primary mt-4 w-full"
+                  >
+                    <Search className="w-5 h-5" />
+                    {searching ? "Searching..." : "Show available numbers"}
+                  </motion.button>
+                </>
+              ) : (
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Choose a country and an app first.
+                </p>
               )}
-
-              <motion.button
-                whileTap={{ scale: 0.97 }}
-                onClick={handleSearch}
-                disabled={searching}
-                className="btn btn-lg btn-primary w-full"
-              >
-                <Search className="w-5 h-5" />
-                {searching ? "Searching..." : "Search"}
-              </motion.button>
-            </div>
+            </Step>
           </div>
 
           {selectedCountry && selectedService && pools.length > 0 && (
@@ -619,9 +515,7 @@ export default function VirtualNumbers() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 shrink-0">
-                              <Globe className="w-5 h-5" />
-                            </span>
+                            <Flag code={selectedCountry} className="h-6 w-9" />
                             <p className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base truncate">
                               {selectedCountryName}
                             </p>

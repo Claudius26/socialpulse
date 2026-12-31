@@ -1,5 +1,6 @@
 const PLATFORMS = [
   
+  { id: "openai", name: "ChatGPT", category: "AI" },
   { id: "whatsapp", name: "WhatsApp", category: "Messaging" },
   { id: "telegram", name: "Telegram", category: "Messaging" },
   { id: "signal", name: "Signal", category: "Messaging" },
@@ -75,7 +76,6 @@ const PLATFORMS = [
   { id: "discord", name: "Discord", category: "Gaming / Chat" },
 
   
-  { id: "openai", name: "OpenAI / ChatGPT", category: "AI" },
   { id: "github", name: "GitHub", category: "Developer" },
   { id: "gitlab", name: "GitLab", category: "Developer" },
   { id: "stackoverflow", name: "Stack Overflow", category: "Developer" },

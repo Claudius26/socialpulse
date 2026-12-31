@@ -4,6 +4,7 @@ import { Menu, Moon, Sun } from "lucide-react";
 import AppSidebar from "./AppSidebar";
 import NotificationsProvider from "./NotificationsProvider";
 import NotificationBanner from "./NotificationBanner";
+import CelebrationGreeting from "../greetings/CelebrationGreeting";
 import { useNotifications } from "./notificationsContext";
 import { TABS, titleFor } from "./appNav";
 import Logo from "../Logo";
@@ -112,6 +113,7 @@ export default function AppShell() {
 
       <main className="lg:pl-64 pt-14 pb-24 lg:pb-8 overflow-x-hidden">
         <NotificationBanner />
+        <CelebrationGreeting />
         <Outlet />
       </main>
 

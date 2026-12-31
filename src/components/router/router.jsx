@@ -41,6 +41,7 @@ const Developer = lazy(() => import("../../pages/Developer"));
 const ApiDocs = lazy(() => import("../../pages/ApiDocs"));
 const ReportIssue = lazy(() => import("../../pages/ReportIssue"));
 const Notifications = lazy(() => import("../../pages/Notifications"));
+const HowToUse = lazy(() => import("../../pages/HowToUse"));
 
 const PageFallback = () => <PageSkeleton />;
 
@@ -59,6 +60,7 @@ const router = createBrowserRouter([
       { path: "/deposit/confirm", element: authed(<DepositConfirm />) },
       { path: "/deposit/success", element: s(<DepositSuccess />) },
       { path: "/faq", element: s(<Faq />) },
+      { path: "/how-to-use", element: s(<HowToUse />) },
       { path: "/transactions", element: authed(<TransactionsHistory />) },
       { path: "/deposit/callback", element: s(<DepositCallback />) },
       { path: "/deposit/failed", element: s(<DepositFailed />) },

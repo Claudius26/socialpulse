@@ -2,131 +2,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getUserAccess } from "../features/auth/token";
 import { motion } from "framer-motion";
-import { Smartphone, MessageSquare, MailCheck, XCircle, Search, Banknote, Flag, Copy, Check } from "lucide-react";
+import { Smartphone, MailCheck, XCircle, Search, Banknote, Flag, Copy, Check } from "lucide-react";
 import { Link } from "react-router";
 import { useDispatch } from "react-redux";
 
 import PLATFORMS from "../data/platforms";
-import { filterByAlphabet } from "../utils/filterByAlphabet";
+import PlatformPicker, { PlatformIcon } from "../components/numbers/PlatformPicker";
+import ServerPicker from "../components/numbers/ServerPicker";
+import { useNumberCatalog } from "../components/numbers/catalog";
 import { fetchUserProfile } from "../features/auth/authSlice";
-
-/* -----------------------------
-   Inline SearchableSelect
-   - Search input appears INSIDE dropdown when opened
-   - Same styling as your VirtualNumbers page
--------------------------------- */
-function SearchableSelect({
-  value,
-  onChange,
-  options = [],
-  placeholder = "-- Choose --",
-  getLabel = (opt) => opt?.label ?? "",
-  getValue = (opt) => opt?.value ?? "",
-  queryPlaceholder = "Search (A-Z)...",
-  disabled = false,
-}) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const wrapRef = useRef(null);
-
-  useEffect(() => {
-    const onDown = (e) => {
-      if (!wrapRef.current?.contains(e.target)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    if (open) setQuery("");
-  }, [open]);
-
-  const selectedLabel = useMemo(() => {
-    const found = options.find((o) => String(getValue(o)) === String(value));
-    return found ? getLabel(found) : "";
-  }, [options, value, getLabel, getValue]);
-
-  const filteredOptions = useMemo(() => {
-    return filterByAlphabet(options, query, (o) => getLabel(o));
-  }, [options, query, getLabel]);
-
-  const pick = (opt) => {
-    onChange(String(getValue(opt)));
-    setOpen(false);
-  };
-
-  return (
-    <div ref={wrapRef} className="relative w-full">
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() => setOpen((s) => !s)}
-        className={`input text-left ${
-          disabled ? "cursor-not-allowed opacity-60" : ""
-        }`}
-      >
-        <span className={selectedLabel ? "text-slate-900 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}>
-          {selectedLabel || placeholder}
-        </span>
-      </button>
-
-      {open && !disabled && (
-        <div className="absolute z-50 mt-2 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <div className="flex items-center gap-2 input px-3 py-2">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={queryPlaceholder}
-                className="w-full outline-none text-sm sm:text-base bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
-              />
-            </div>
-          </div>
-
-          <div className="max-h-56 overflow-auto">
-            {filteredOptions.length === 0 ? (
-              <div className="p-3 text-sm text-slate-500 dark:text-slate-400">No results.</div>
-            ) : (
-              filteredOptions.map((opt) => {
-                const optVal = String(getValue(opt));
-                const active = String(value) === optVal;
-
-                return (
-                  <button
-                    type="button"
-                    key={optVal}
-                    onClick={() => pick(opt)}
-                    className={`w-full text-left px-4 py-3 text-sm sm:text-base hover:bg-brand-50 dark:hover:bg-slate-800 transition ${
-                      active
-                        ? "bg-brand-50 dark:bg-slate-800 font-semibold text-brand-700 dark:text-brand-300"
-                        : "text-slate-700 dark:text-slate-300"
-                    }`}
-                  >
-                    {getLabel(opt)}
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function UsaNumbers() {
   const [services, setServices] = useState([]);
   const [selectedService, setSelectedService] = useState("");
+  const [selectedServer, setSelectedServer] = useState("global_1");
+  const [editService, setEditService] = useState(true);
+  const allowed = useNumberCatalog();
 
   const [searching, setSearching] = useState(false);
   const [purchasingId, setPurchasingId] = useState("");
@@ -215,7 +106,7 @@ export default function UsaNumbers() {
     try {
       const url = `${import.meta.env.VITE_BACKEND_BASE}/api/virtualnumbers/services/?service=${encodeURIComponent(
         selectedService
-      )}&country=${encodeURIComponent(USA_COUNTRY_CODE)}`;
+      )}&country=${encodeURIComponent(USA_COUNTRY_CODE)}&server=${encodeURIComponent(selectedServer)}`;
 
       const res = await fetch(url);
       const data = await res.json();
@@ -276,6 +167,7 @@ export default function UsaNumbers() {
             service: selectedService,
             country: USA_COUNTRY_CODE,
             pool_id: poolId,
+            server: selectedServer,
           }),
         }
       );
@@ -468,41 +360,78 @@ export default function UsaNumbers() {
             </Link>
           </div>
 
-          {/* Selection form */}
-          <div className="card p-5 sm:p-6">
-            <p className="text-slate-600 dark:text-slate-300 mb-6 text-sm sm:text-base">
-              Select a platform and search for available numbers.
-            </p>
-
-            <div className="space-y-5">
-              <div className="grid grid-cols-1 gap-4">
-                <div>
-                  <label className="label flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                    Select Platform
-                  </label>
-
-                  <SearchableSelect
+          {/* Buy flow: app -> server -> search (country is always the USA) */}
+          <div className="space-y-4">
+            <div className="card p-4 sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
+                  {selectedService && !editService ? <Check className="h-4 w-4" /> : 1}
+                </span>
+                <h2 className="font-bold text-slate-900 dark:text-white">Choose the app or website</h2>
+                {selectedService && !editService && (
+                  <button
+                    type="button"
+                    onClick={() => setEditService(true)}
+                    className="ml-auto text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300"
+                  >
+                    Change
+                  </button>
+                )}
+              </div>
+              {selectedService && !editService ? (
+                <div className="mt-3 flex items-center gap-3">
+                  <PlatformIcon platform={services.find((p) => p.id === selectedService)} />
+                  <span className="font-semibold text-slate-900 dark:text-white">{selectedServiceName}</span>
+                </div>
+              ) : (
+                <div className="mt-4">
+                  <PlatformPicker
+                    platforms={services}
                     value={selectedService}
-                    onChange={setSelectedService}
-                    options={services}
-                    placeholder="-- Choose Platform --"
-                    queryPlaceholder="Search platform (A-Z)..."
-                    getLabel={(s) => s.name}
-                    getValue={(s) => s.id}
+                    onChange={(id) => {
+                      setSelectedService(id);
+                      setEditService(false);
+                      setPools([]);
+                    }}
+                    allowed={allowed.platforms}
                   />
                 </div>
-              </div>
+              )}
+            </div>
 
-              <motion.button
-                whileTap={{ scale: 0.97 }}
-                onClick={handleSearch}
-                disabled={searching}
-                className="btn btn-lg btn-primary w-full"
-              >
-                <Search className="w-5 h-5" />
-                {searching ? "Searching..." : "Search"}
-              </motion.button>
+            <div className="card p-4 sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
+                  2
+                </span>
+                <h2 className="font-bold text-slate-900 dark:text-white">Pick a server and search</h2>
+              </div>
+              <div className="mt-4">
+                {selectedService ? (
+                  <>
+                    <ServerPicker
+                      country={USA_COUNTRY_CODE}
+                      service={selectedService}
+                      value={selectedServer}
+                      onChange={(k) => {
+                        setSelectedServer(k);
+                        setPools([]);
+                      }}
+                    />
+                    <motion.button
+                      whileTap={{ scale: 0.97 }}
+                      onClick={handleSearch}
+                      disabled={searching || !selectedServer}
+                      className="btn btn-lg btn-primary mt-4 w-full"
+                    >
+                      <Search className="w-5 h-5" />
+                      {searching ? "Searching..." : "Show available numbers"}
+                    </motion.button>
+                  </>
+                ) : (
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Choose an app first.</p>
+                )}
+              </div>
             </div>
           </div>
 
