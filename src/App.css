@@ -349,3 +349,29 @@
 .dark .react-tel-input .country-list .country.highlight {
   background-color: #2f2d29;
 }
+
+/* ---- Dashboard moving rows (platforms + countries) ----
+   The track holds the items twice; sliding it by half its width loops
+   seamlessly. Pauses on hover/focus; still for reduced-motion users. */
+@keyframes sp-marquee-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.sp-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.sp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sp-marquee-ltr var(--sp-marquee-duration, 40s) linear infinite;
+}
+.sp-marquee:hover .sp-marquee-track,
+.sp-marquee:focus-within .sp-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .sp-marquee-track { animation: none; }
+}

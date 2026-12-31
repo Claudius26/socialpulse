@@ -24,7 +24,7 @@ const STEPS = [
   { icon: Wallet, title: "Fund your wallet", text: "Go to Fund Wallet and add money with card, bank transfer or crypto.", to: "/deposits" },
   { icon: Globe, title: "Choose a country", text: "Open USA Numbers or All Countries Numbers and tap the country you need.", to: "/virtual_numbers" },
   { icon: MessageSquare, title: "Choose the app", text: "Pick where you'll use the number: ChatGPT, WhatsApp, Telegram, Facebook and more." },
-  { icon: Server, title: "Pick a server", text: "Global Server 1 is recommended. Each server shows its delivery rate before you pay." },
+  { icon: Server, title: "Pick a server", text: "Choose Global Server 1 or Global Server 2. Each server shows its delivery rate before you pay." },
   { icon: Smartphone, title: "Buy and get your code", text: "Tap Buy number, enter it in the app, then tap Check SMS. Your code appears in seconds." },
   { icon: RotateCcw, title: "No code? You're refunded", text: "If no code arrives, cancel the number (or wait for the timer) and your money is released back to your wallet." },
 ];

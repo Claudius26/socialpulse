@@ -10,64 +10,16 @@ import {
   selectAuthSummary,
   fetchUserProfile,
 } from "../features/auth/authSlice";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { availableBalance } from "../utils/wallet";
 import {
-  Wallet, Smartphone, BarChart3, Rocket, DollarSign,
+  Smartphone, BarChart3, Rocket, DollarSign, Plus, ChevronDown,
   Phone, Globe, ShieldCheck, Receipt, ReceiptText, ArrowRight, Wifi, RefreshCw,
 } from "lucide-react";
-
-const fmtDate = (iso) => {
-  if (!iso) return "";
-  try {
-    return new Date(iso).toLocaleDateString(undefined, {
-      month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
-    });
-  } catch {
-    return "";
-  }
-};
-
-const STATUS_TINT = {
-  active: "text-emerald-600 dark:text-emerald-400",
-  completed: "text-emerald-600 dark:text-emerald-400",
-  paid: "text-emerald-600 dark:text-emerald-400",
-  pending: "text-amber-600 dark:text-amber-400",
-  cancelled: "text-slate-500 dark:text-slate-400",
-  failed: "text-rose-600 dark:text-rose-400",
-};
-const statusClass = (s) => STATUS_TINT[String(s || "").toLowerCase()] || "text-slate-500";
-
-// One recent-activity column: header with a "View all" link + a list of rows.
-function ActivityCard({ title, icon: Icon, items, onView, renderItem }) {
-  return (
-    <div className="card p-0 overflow-hidden flex flex-col">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800">
-        <span className="inline-flex items-center gap-2 font-semibold text-sm text-slate-900 dark:text-white">
-          <Icon size={16} className="text-brand-600 dark:text-brand-400" /> {title}
-        </span>
-        <button onClick={onView} className="text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
-          View all <ArrowRight size={12} />
-        </button>
-      </div>
-      {items.length === 0 ? (
-        <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">Nothing yet.</p>
-      ) : (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800/60">
-          {items.map((it, i) => (
-            <li
-              key={it.id ?? i}
-              onClick={onView}
-              className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer"
-            >
-              {renderItem(it)}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+import DiscoverRows from "../components/dashboard/DiscoverRows";
+import SellingFast from "../components/dashboard/SellingFast";
+import RecentHistory from "../components/dashboard/RecentHistory";
+import { useNumberCatalog } from "../components/numbers/catalog";
 
 export default function Dashboard() {
   const dispatch = useDispatch();
@@ -79,15 +31,9 @@ export default function Dashboard() {
 
   const [loading, setLoading] = useState(() => !(user && summary));
 
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const onChange = (e) => setIsDesktop(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  // The money/number totals sit behind "More" so the home page stays calm.
+  const [showStats, setShowStats] = useState(false);
+  const allowed = useNumberCatalog();
 
   useEffect(() => {
     if (!token) {
@@ -162,9 +108,7 @@ export default function Dashboard() {
   ];
 
   const recent = summary.recent || {};
-  const recentNumbers = recent.numbers || [];
-  const recentBoosts = recent.boosts || [];
-  const recentTransactions = recent.transactions || [];
+  const money = (amount, currency) => formatCurrency(amount, currency || wallet?.currency);
 
   // Quick actions. `to` = live route; `soon` = not yet integrated.
   const services = [
@@ -183,43 +127,74 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen w-full bg-slate-50 dark:bg-slate-950">
       <div className="container-app py-6 md:py-10">
-        {/* ---- Greeting + wallet balance (funding lives on the Fund Wallet tab) ---- */}
-        <div className="rounded-xl bg-brand-900 dark:bg-brand-950 border border-brand-900 text-white p-6 sm:p-8 mb-6 shadow-sm">
-          <h1 className="text-xl sm:text-2xl font-semibold text-white break-words">
-            Hi, {(user.full_name || user.username || "").trim().split(/\s+/)[0]}
-          </h1>
-          <p className="mt-5 text-sm text-brand-200">Wallet balance</p>
-          <p className="mt-1 text-3xl sm:text-4xl font-bold text-white tabular-nums break-words">
-            {formatCurrency(availableBalance(wallet), wallet?.currency)}
-          </p>
+        {/* ---- Greeting + wallet balance; totals open under "More" ---- */}
+        <div className="mb-4 rounded-xl border border-brand-900 bg-brand-900 p-5 text-white shadow-sm dark:bg-brand-950 sm:p-7">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="break-words text-xl font-semibold text-white sm:text-2xl">
+                Hi, {(user.full_name || user.username || "").trim().split(/\s+/)[0]}
+              </h1>
+              <p className="mt-4 text-sm text-brand-200">Wallet balance</p>
+              <p className="mt-1 whitespace-nowrap text-[1.65rem] font-bold leading-tight tabular-nums text-white min-[400px]:text-3xl sm:text-4xl">
+                {formatCurrency(availableBalance(wallet), wallet?.currency)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/deposits")}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-brand-900 transition hover:bg-brand-50"
+            >
+              <Plus size={16} /> Fund
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowStats((v) => !v)}
+            aria-expanded={showStats}
+            className="mt-5 inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-brand-100 transition hover:bg-white/10"
+          >
+            {showStats ? "Hide stats" : "More stats"}
+            <ChevronDown size={14} className={`transition-transform ${showStats ? "rotate-180" : ""}`} />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showStats && (
+              <Motion.div
+                key="stats"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden"
+              >
+                <div className="grid grid-cols-2 gap-2 pt-4 lg:grid-cols-4">
+                  {stats.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <button
+                        key={s.title}
+                        type="button"
+                        onClick={s.to ? () => navigate(s.to) : undefined}
+                        className={`min-w-0 rounded-lg bg-white/10 p-3 text-left ${s.to ? "transition hover:bg-white/15" : "cursor-default"}`}
+                      >
+                        <Icon size={16} className="text-brand-200" />
+                        <p className="mt-2 break-words text-base font-bold leading-tight tabular-nums text-white sm:text-lg">{s.value}</p>
+                        <p className="truncate text-[11px] text-brand-200">{s.title}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </Motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* ---- Quick stats ---- */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
-          {stats.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <motion.div
-                key={i}
-                initial={isDesktop ? { opacity: 0, y: 16 } : false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={isDesktop ? { delay: i * 0.05 } : { duration: 0 }}
-                onClick={s.to ? () => navigate(s.to) : undefined}
-                className={`card p-4 flex items-center gap-3 min-w-0 ${s.to ? "cursor-pointer card-hover" : ""}`}
-              >
-                <span className={`shrink-0 grid place-items-center w-10 h-10 rounded-lg ${s.bg}`}>
-                  <Icon size={20} className={s.fg} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tabular-nums leading-tight break-words">{s.value}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate inline-flex items-center gap-1">
-                    {s.title}{s.to && <ArrowRight size={11} className="opacity-50" />}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+        {/* ---- Apps + countries, slowly moving ---- */}
+        <DiscoverRows allowed={allowed} />
+
+        {/* ---- What people are buying most ---- */}
+        <SellingFast allowed={allowed} />
 
         {/* ---- Our Services (visible quick actions) ---- */}
         <div className="mb-3 flex items-end justify-between">
@@ -264,78 +239,8 @@ export default function Dashboard() {
           })}
         </div>
 
-        {/* ---- Recent activity ---- */}
-        <div className="mt-10">
-          <div className="mb-3">
-            <p className="eyebrow">Latest</p>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">Recent Activity</h2>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-4">
-            <ActivityCard
-              title="Numbers Purchased"
-              icon={Smartphone}
-              items={recentNumbers}
-              onView={() => navigate("/number_history")}
-              renderItem={(n) => (
-                <>
-                  <div className="min-w-0">
-                    <p className="font-mono text-sm text-slate-800 dark:text-slate-100 truncate">{n.phone_number || "—"}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate capitalize">
-                      {n.service}{n.country ? ` · ${n.country}` : ""}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className={`text-[11px] font-semibold ${statusClass(n.status)}`}>{n.status}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(n.created_at)}</p>
-                  </div>
-                </>
-              )}
-            />
-
-            <ActivityCard
-              title="Boost Requests"
-              icon={Rocket}
-              items={recentBoosts}
-              onView={() => navigate("/boost_history")}
-              renderItem={(b) => (
-                <>
-                  <div className="min-w-0">
-                    <p className="text-sm text-slate-800 dark:text-slate-100 truncate capitalize">{b.platform || b.service}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                      {b.quantity ? `${Number(b.quantity).toLocaleString()} · ` : ""}{formatCurrency(b.amount, wallet?.currency)}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className={`text-[11px] font-semibold ${statusClass(b.status)}`}>{b.status}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(b.created_at)}</p>
-                  </div>
-                </>
-              )}
-            />
-
-            <ActivityCard
-              title="Transactions"
-              icon={ReceiptText}
-              items={recentTransactions}
-              onView={() => navigate("/transactions")}
-              renderItem={(t) => (
-                <>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
-                      {formatCurrency(t.amount, t.currency || wallet?.currency)}
-                    </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">Wallet top-up</p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className={`text-[11px] font-semibold ${statusClass(t.status)}`}>{t.status}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{fmtDate(t.created_at)}</p>
-                  </div>
-                </>
-              )}
-            />
-          </div>
-        </div>
+        {/* ---- Recent history as small cards ---- */}
+        <RecentHistory recent={recent} money={money} />
       </div>
     </div>
   );

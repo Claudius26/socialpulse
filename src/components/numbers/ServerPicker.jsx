@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Zap } from "lucide-react";
 
 const BASE = import.meta.env.VITE_BACKEND_BASE;
 
@@ -42,7 +41,7 @@ export default function ServerPicker({ country, service, value, onChange }) {
 
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      {servers.map((sv, i) => {
+      {servers.map((sv) => {
         const active = value === sv.key;
         return (
           <button
@@ -59,8 +58,7 @@ export default function ServerPicker({ country, service, value, onChange }) {
               <span className="font-bold text-slate-900 dark:text-white">{sv.name}</span>
               <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">{sv.success_rate}%</span>
             </div>
-            <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-              {i === 0 && <Zap className="h-3 w-3 text-brand-600 dark:text-brand-400" />}
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
               {sv.tagline}
             </p>
             {sv.whatsapp_success_rate !== sv.default_success_rate && (

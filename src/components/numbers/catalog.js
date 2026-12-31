@@ -59,3 +59,13 @@ export function platformInitials(name) {
   if (words.length >= 2 && words[0].length <= 3) return (words[0][0] + words[1][0]).toUpperCase();
   return clean.slice(0, 2).replace(/^./, (c) => c.toUpperCase());
 }
+
+/** Where to send a country/app tap: US goes to the USA page. */
+export function buyLink(country, service) {
+  if (country === "US") return service ? `/usa_numbers?service=${service}` : "/usa_numbers";
+  const qs = new URLSearchParams();
+  if (country) qs.set("country", country);
+  if (service) qs.set("service", service);
+  const s = qs.toString();
+  return s ? `/virtual_numbers?${s}` : "/virtual_numbers";
+}

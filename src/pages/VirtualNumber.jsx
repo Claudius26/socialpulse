@@ -11,7 +11,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useDispatch } from "react-redux";
 
 import COUNTRIES from "../data/countries";
@@ -55,17 +55,26 @@ export default function VirtualNumbers() {
   const [services, setServices] = useState([]);
   const [countries, setCountries] = useState([]);
 
-  const [selectedService, setSelectedService] = useState("");
-  const [selectedCountry, setSelectedCountry] = useState("");
+  // Links from the dashboard ("Selling fast", moving rows) prefill the
+  // choice: /virtual_numbers?country=GB&service=whatsapp
+  const [params] = useSearchParams();
+  const presetCountry = (params.get("country") || "").toUpperCase();
+  const presetService = (params.get("service") || "").toLowerCase();
+  const [selectedService, setSelectedService] = useState(
+    PLATFORMS.some((p) => p.id === presetService) ? presetService : ""
+  );
+  const [selectedCountry, setSelectedCountry] = useState(
+    COUNTRIES.some((c) => c.code === presetCountry) ? presetCountry : ""
+  );
 
   const [searching, setSearching] = useState(false);
   const [purchasingId, setPurchasingId] = useState("");
   const [pools, setPools] = useState([]);
-  // Global Server 1 is the recommended one.
+  // Global Server 1 is picked by default.
   const [selectedServer, setSelectedServer] = useState("global_1");
   // Which steps are open for editing (a step collapses once chosen).
-  const [editCountry, setEditCountry] = useState(true);
-  const [editService, setEditService] = useState(true);
+  const [editCountry, setEditCountry] = useState(() => !selectedCountry);
+  const [editService, setEditService] = useState(() => !selectedService);
   const allowed = useNumberCatalog();
 
   const [message, setMessage] = useState("");

@@ -1,12 +1,44 @@
 import { useMemo, useState } from "react";
 import { Search, Check } from "lucide-react";
 import { POPULAR_PLATFORMS, platformInitials, platformTile } from "./catalog";
+import { brandFavicon, brandIcon, isLightColour } from "./logos";
 
+/** App tile with the brand's real logo. Brands without a bundled logo use the
+ *  site's favicon; if that fails too, a coloured letter tile. */
 export function PlatformIcon({ platform, size = "h-9 w-9 text-xs" }) {
+  const [broken, setBroken] = useState(false);
+  const id = platform?.id;
+  const icon = brandIcon(id);
+  const favicon = brandFavicon(id);
+  const base = `${size} inline-flex shrink-0 items-center justify-center rounded-lg`;
+
+  if (icon) {
+    const light = isLightColour(icon.hex);
+    return (
+      <span className={base} style={{ backgroundColor: icon.hex }} aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-[58%] w-[58%]" fill={light ? "#111111" : "#ffffff"}>
+          <path d={icon.path} />
+        </svg>
+      </span>
+    );
+  }
+  if (favicon && !broken) {
+    return (
+      <span className={`${base} border border-slate-200 bg-white dark:border-slate-700`} aria-hidden="true">
+        <img
+          src={favicon}
+          alt=""
+          loading="lazy"
+          className="h-[62%] w-[62%] object-contain"
+          onError={() => setBroken(true)}
+        />
+      </span>
+    );
+  }
   return (
     <span
-      className={`${size} inline-flex shrink-0 items-center justify-center rounded-lg font-bold text-white`}
-      style={{ backgroundColor: platformTile(platform?.id) }}
+      className={`${base} font-bold text-white`}
+      style={{ backgroundColor: platformTile(id) }}
       aria-hidden="true"
     >
       {platformInitials(platform?.name)}

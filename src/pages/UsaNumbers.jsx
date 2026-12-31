@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getUserAccess } from "../features/auth/token";
 import { motion } from "framer-motion";
 import { Smartphone, MailCheck, XCircle, Search, Banknote, Flag, Copy, Check } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useDispatch } from "react-redux";
 
 import PLATFORMS from "../data/platforms";
@@ -14,9 +14,14 @@ import { fetchUserProfile } from "../features/auth/authSlice";
 
 export default function UsaNumbers() {
   const [services, setServices] = useState([]);
-  const [selectedService, setSelectedService] = useState("");
+  // /usa_numbers?service=whatsapp (from the dashboard) prefills the app.
+  const [params] = useSearchParams();
+  const preset = (params.get("service") || "").toLowerCase();
+  const [selectedService, setSelectedService] = useState(
+    PLATFORMS.some((p) => p.id === preset) ? preset : ""
+  );
   const [selectedServer, setSelectedServer] = useState("global_1");
-  const [editService, setEditService] = useState(true);
+  const [editService, setEditService] = useState(() => !selectedService);
   const allowed = useNumberCatalog();
 
   const [searching, setSearching] = useState(false);
